@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../src/frontmatter.mjs';
 import { loadManifest } from '../src/manifest.mjs';
 import { estimateTokens } from '../src/tokens.mjs';
+import { legacyTarget } from '../site/legacy-map.mjs';
 import { renderPages } from './render-pages.mjs';
 
 async function descTokens(root, skill) {
@@ -45,6 +46,11 @@ export async function buildSite({ root, out }) {
     }
   } catch { /* no lessons yet */ }
   await writeFile(path.join(out, 'data/lessons.json'), `${JSON.stringify(lessons)}\n`);
+
+  // A classic script, so Home can redirect old #anchors before first paint.
+  const ids = JSON.stringify(lessons.map((l) => l.id));
+  await writeFile(path.join(out, 'legacy-hash.js'), `(function(){var t=(${legacyTarget})(location.hash,${ids});if(t)location.replace(t)})();
+`);
 
   const vars = { skills: skills.length };
   await renderPages({ root, out, vars, slots: {} });
