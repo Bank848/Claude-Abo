@@ -6,6 +6,10 @@ import { parseFrontmatter } from '../src/frontmatter.mjs';
 import { loadManifest } from '../src/manifest.mjs';
 import { estimateTokens } from '../src/tokens.mjs';
 import { legacyTarget } from '../site/legacy-map.mjs';
+import { renderReport, renderSlip } from '../site/audit-view.mjs';
+import { analyze } from '../src/audit-core.mjs';
+import { parsePasted } from '../src/parse-pasted.mjs';
+import { htmlDocument, toHTML } from '../src/html-dom.mjs';
 import { renderPages } from './render-pages.mjs';
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
@@ -16,6 +20,23 @@ async function descTokens(root, skill) {
     const { data } = parseFrontmatter(await readFile(path.join(root, skill.path, 'SKILL.md'), 'utf8'));
     return estimateTokens(`${data.description ?? ''} ${data.when_to_use ?? ''}`.trim());
   } catch { return null; }
+}
+
+// Pre-rendered parts of pages, so they are there at first paint and without JavaScript.
+// A slot whose data is missing is simply not offered, and a page that asks for it fails the build.
+async function pageSlots(root, catalog) {
+  const slots = {};
+  let text = null;
+  try { text = await readFile(path.join(root, 'site/data/sample-export.json'), 'utf8'); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (text !== null) {
+    const parsed = parsePasted(text, catalog);
+    if (parsed.error) throw new Error(`site/data/sample-export.json: ${parsed.error}`);
+    const report = analyze(parsed.inventory, catalog, { partial: parsed.partial });
+    slots['sample-report'] = () => toHTML(renderReport(htmlDocument, report, parsed, { sample: true }));
+    slots['sample-slip'] = () => toHTML(renderSlip(htmlDocument, report));
+  }
+  return slots;
 }
 
 export async function buildSite({ root, out }) {
@@ -65,7 +86,13 @@ export async function buildSite({ root, out }) {
     minMinutes: minutes.length ? Math.min(...minutes) : 0,
     maxMinutes: minutes.length ? Math.max(...minutes) : 0,
   };
-  await renderPages({ root, out, vars, slots: {} });
+  // The demo recording lives with the README assets; pages link to it, nothing plays it.
+  try {
+    await mkdir(path.join(out, 'media'), { recursive: true });
+    await cp(path.join(root, 'assets/audit-demo.gif'), path.join(out, 'media/audit-demo.gif'));
+  } catch (e) { if (e.code !== 'ENOENT') throw e; }
+
+  await renderPages({ root, out, vars, slots: await pageSlots(root, { skills }) });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

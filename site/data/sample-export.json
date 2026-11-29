@@ -1,0 +1,172 @@
+{
+  "source": "paste",
+  "claudeMd": [
+    {
+      "tokens": 1185
+    }
+  ],
+  "skills": [
+    {
+      "name": "accessibility-checks",
+      "origin": "user",
+      "descChars": 132,
+      "descTokens": 46
+    },
+    {
+      "name": "api-design",
+      "origin": "user",
+      "descChars": 122,
+      "descTokens": 43
+    },
+    {
+      "name": "changelog",
+      "origin": "user",
+      "descChars": 269,
+      "descTokens": 93
+    },
+    {
+      "name": "chart-design",
+      "origin": "user",
+      "descChars": 272,
+      "descTokens": 94
+    },
+    {
+      "name": "code-review",
+      "origin": "user",
+      "descChars": 345,
+      "descTokens": 119
+    },
+    {
+      "name": "css-layout",
+      "origin": "user",
+      "descChars": 344,
+      "descTokens": 119
+    },
+    {
+      "name": "database-migrations",
+      "origin": "user",
+      "descChars": 205,
+      "descTokens": 71
+    },
+    {
+      "name": "data-cleaning",
+      "origin": "user",
+      "descChars": 199,
+      "descTokens": 69
+    },
+    {
+      "name": "docker-setup",
+      "origin": "user",
+      "descChars": 272,
+      "descTokens": 94
+    },
+    {
+      "name": "email-drafts",
+      "origin": "user",
+      "descChars": 346,
+      "descTokens": 120
+    },
+    {
+      "name": "git-history-cleanup",
+      "origin": "user",
+      "descChars": 353,
+      "descTokens": 122
+    },
+    {
+      "name": "incident-write-up",
+      "origin": "user",
+      "descChars": 203,
+      "descTokens": 70
+    },
+    {
+      "name": "log-triage",
+      "origin": "user",
+      "descChars": 196,
+      "descTokens": 68
+    },
+    {
+      "name": "meeting-notes",
+      "origin": "user",
+      "descChars": 347,
+      "descTokens": 120
+    },
+    {
+      "name": "onboarding-docs",
+      "origin": "user",
+      "descChars": 349,
+      "descTokens": 121
+    },
+    {
+      "name": "performance-profiling",
+      "origin": "user",
+      "descChars": 281,
+      "descTokens": 97
+    },
+    {
+      "name": "regex-help",
+      "origin": "user",
+      "descChars": 196,
+      "descTokens": 68
+    },
+    {
+      "name": "release-notes",
+      "origin": "user",
+      "descChars": 273,
+      "descTokens": 95
+    },
+    {
+      "name": "security-review",
+      "origin": "user",
+      "descChars": 201,
+      "descTokens": 70
+    },
+    {
+      "name": "shell-scripting",
+      "origin": "user",
+      "descChars": 275,
+      "descTokens": 95
+    },
+    {
+      "name": "spreadsheet-formulas",
+      "origin": "user",
+      "descChars": 132,
+      "descTokens": 46
+    },
+    {
+      "name": "sql-tuning",
+      "origin": "user",
+      "descChars": 122,
+      "descTokens": 43
+    },
+    {
+      "name": "test-planning",
+      "origin": "user",
+      "descChars": 125,
+      "descTokens": 44
+    },
+    {
+      "name": "translation",
+      "origin": "user",
+      "descChars": 123,
+      "descTokens": 43
+    }
+  ],
+  "agents": [],
+  "plugins": [],
+  "mcpServers": [],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "bashMatcher": true,
+      "mentionsGit": false
+    }
+  ],
+  "permissions": {
+    "configGuard": false,
+    "defaultMode": "default"
+  },
+  "problems": [],
+  "usage": null,
+  "hookProbe": null,
+  "contextTokens": null
+}
