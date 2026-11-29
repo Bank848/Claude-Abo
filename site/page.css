@@ -147,7 +147,7 @@ input[type="number"] { max-width: 14rem; }
 /* While searching, the others step back; the names in the match buttons and the list stay readable. */
 .map.q .tile { opacity: .3; }
 .map.q .tile.hit { opacity: 1; background: var(--mark); border: 2px solid var(--warn); }
-.map .tile.sel, .map .tile:focus-visible { opacity: 1; }
+.map .tile.sel, .map .tile:focus-visible, .map .tile:hover { opacity: 1; }
 .tile.sel { outline: 3px solid var(--text); outline-offset: 2px; }
 .tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .panel { position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: var(--s4); }

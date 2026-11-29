@@ -76,7 +76,10 @@ function mount(doc) {
     tiles.get(name)?.classList.add('sel');
     tiles.get(name)?.setAttribute('aria-current', 'true');
     // Beside the map the card is already in view; under it, focusing scrolls down to the card.
-    if (focus) card.focus({ preventScroll: wide.matches });
+    if (!focus) return;
+    card.focus({ preventScroll: wide.matches });
+    // A search result is picked above the map, where the panel may still be half below the screen.
+    if (wide.matches) card.scrollIntoView({ block: 'nearest' });
   }
 
   section.addEventListener('click', (e) => {
