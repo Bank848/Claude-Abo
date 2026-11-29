@@ -1,6 +1,55 @@
 ---
-title: Claude-Abo
-description: See what your Claude Code setup costs in context before you type anything. One-command audit.
+title: Claude-Abo: see what your Claude Code setup costs
+description: See what your Claude Code setup costs in context before you type anything. One-command audit, a safety hook check, and {{bundled}} bundled skills with source and licence.
+bodyClass: home
+css: home.css
+js: copy.mjs
 headScript: legacy-hash.js
 ---
-<h1>Claude-Abo</h1>
+<section id="hero" aria-labelledby="hero-h">
+  <div>
+    <h1 id="hero-h">See what your Claude Code setup costs before you type anything.</h1>
+    <p class="lede">Your CLAUDE.md, skill descriptions and agents load into every session. One command estimates that cost in tokens and tells you what to cut first.</p>
+    <div class="cmd-box">
+      <code id="cmd">npx github:Bank848/Claude-Abo audit</code>
+      <button class="copy needs-js" type="button" data-copy="cmd"><span class="tick" aria-hidden="true">&#10003;</span><span class="lbl">Copy</span></button>
+    </div>
+    <p class="vh" id="copy-live" aria-live="polite"></p>
+    <p class="cmd-meta">No install and no dependencies. Needs Node 22 or newer.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{root}}audit.html#sample">Try it with sample data</a>
+      <a class="btn" href="{{root}}skills.html">Browse the {{skills}} skills</a>
+    </div>
+  </div>
+  <div class="slip-col">
+    <figure class="slip" aria-labelledby="slip-cap">
+      <p class="slip-tag" id="slip-cap">Sample report, synthetic setup</p>
+      <p class="slip-big">~3,155 tokens</p>
+      <p>per session, likely 2,840 to 3,471</p>
+      <ul>
+        <li>Cut first: <span class="hl">git-history-cleanup, ~122</span></li>
+        <li><span class="st-fail">1 check failed</span>, <span class="st-warn">1 warning</span>, 3 passed</li>
+      </ul>
+    </figure>
+    <p class="note">How close is the estimate? Within 3 to 6% of <code>/context</code> on the three setups used to tune it. It has not been checked on any other setup. <a href="{{root}}about.html#method">How it is measured</a></p>
+  </div>
+</section>
+<section class="sub" aria-labelledby="go-h">
+  <h2 id="go-h">What is here</h2>
+  <ul class="go">
+    <li id="audit"><a href="{{root}}audit.html">Audit</a><span>Paste the export or a list of skill names and get the estimate, what to cut first and a safety checklist. It runs in your browser.</span></li>
+    <li id="catalog"><a href="{{root}}skills.html">Skills</a><span>All {{skills}} skills with source, licence and any recorded known issues: {{bundled}} bundled in the repo and {{pointers}} links to the upstream project.</span></li>
+    <li id="learn"><a href="{{root}}learn.html">Learn</a><span>{{lessonsWord}} lessons of {{minMinutes}} to {{maxMinutes}} minutes, built from the files in this repo.</span></li>
+  </ul>
+</section>
+<section class="sub" id="about" aria-labelledby="also-h">
+  <h2 id="also-h">Also in the box</h2>
+  <dl class="also">
+    <dt>Test your safety hook</dt>
+    <dd><code>audit --probe-hooks</code> runs your user-level hooks against a fake <code>git push --force</code> and a harmless control command, and reports which one was blocked.</dd>
+    <dt>Take only what you want</dt>
+    <dd><code>/adopt</code> asks first, then copies only the pieces you pick into your own setup.</dd>
+    <dt>Read before you copy</dt>
+    <dd>This is one person's setup. Read it and adapt it; do not run it as-is. <a href="{{root}}about.html">About the project</a></dd>
+  </dl>
+</section>

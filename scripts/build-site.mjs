@@ -8,6 +8,8 @@ import { estimateTokens } from '../src/tokens.mjs';
 import { legacyTarget } from '../site/legacy-map.mjs';
 import { renderPages } from './render-pages.mjs';
 
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+
 async function descTokens(root, skill) {
   if (!skill.path) return null;
   try {
@@ -52,7 +54,17 @@ export async function buildSite({ root, out }) {
   await writeFile(path.join(out, 'legacy-hash.js'), `(function(){var t=(${legacyTarget})(location.hash,${ids});if(t)location.replace(t)})();
 `);
 
-  const vars = { skills: skills.length };
+  const pointers = skills.filter((s) => s.status === 'pointer').length;
+  const minutes = lessons.map((l) => l.minutes).filter(Boolean);
+  const vars = {
+    skills: skills.length,
+    bundled: skills.length - pointers,
+    pointers,
+    lessons: lessons.length,
+    lessonsWord: WORDS[lessons.length] ?? String(lessons.length),
+    minMinutes: minutes.length ? Math.min(...minutes) : 0,
+    maxMinutes: minutes.length ? Math.max(...minutes) : 0,
+  };
   await renderPages({ root, out, vars, slots: {} });
 }
 

@@ -1,0 +1,38 @@
+#hero { padding: var(--s6) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+.lede { font-size: var(--t-lede); max-width: 36rem; }
+.cmd-box { display: flex; align-items: stretch; max-width: 34rem; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
+.cmd-box code { flex: 1; min-width: 0; padding: var(--s3) var(--s4); font-size: .95rem; overflow-wrap: break-word; align-self: center; }
+.cmd-box code::before { content: "$ "; color: var(--faint); }
+.copy { flex: none; min-width: 6.5rem; min-height: 44px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--accent); font: 600 var(--t-sm)/1 var(--font); cursor: pointer; border-radius: 0 6px 6px 0; }
+.copy .tick { display: inline-block; width: 1em; margin-right: .25em; opacity: 0; }
+.copy[data-done] .tick { opacity: 1; }
+@media (max-width: 30rem) {
+  .cmd-box { flex-wrap: wrap; }
+  .cmd-box code { flex-basis: 100%; font-size: .84rem; padding: var(--s3); }
+  .copy { flex: 1; border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 6px 6px; }
+}
+.cmd-meta { font-size: var(--t-sm); color: var(--muted); margin: var(--s2) 0 var(--s5); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+/* The sample slip: a torn-off page of the report, pinned beside the hero */
+.slip { position: relative; margin: 0; background: var(--surface); border: 1px solid var(--line); padding: var(--s4) var(--s4) var(--s4) var(--s5); max-width: 22rem; box-shadow: 0 1px 0 var(--line), 0 6px 0 -3px var(--surface), 0 7px 0 -3px var(--line); transform: rotate(-1deg);
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--line-h) - 1px), var(--rule) 0 var(--line-h)); background-position: 0 2.6rem; line-height: var(--line-h); }
+.slip::before { content: ""; position: absolute; left: .75rem; top: 0; bottom: 0; width: 1px; background: var(--margin); opacity: .6; }
+.slip p { margin: 0; font-size: var(--t-sm); }
+.slip .slip-tag { font-family: var(--serif); font-style: italic; color: var(--pencil); }
+.slip .slip-big { font: 600 2.25rem/3.5rem var(--serif); }
+.slip ul { list-style: none; margin: 0; padding: 0; font-size: var(--t-sm); }
+.st-fail { color: var(--margin); }
+.st-warn { color: var(--warn); }
+.slip-col .note { max-width: 22rem; }
+
+@media (min-width: 60rem) {
+  #hero { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; gap: var(--s6) 4rem; }
+  .slip { margin-top: var(--s5); }
+}
+
+.also { display: grid; gap: var(--s2) var(--s6); max-width: 60rem; margin: 0; }
+@media (min-width: 48rem) { .also { grid-template-columns: max-content minmax(0, 1fr); gap: var(--s4) var(--s6); } }
+.also dt { font: 600 var(--t-lg)/1.5 var(--serif); }
+.also dd { margin: 0 0 var(--s3); color: var(--muted); max-width: 40rem; }
+.also code { color: var(--text); overflow-wrap: anywhere; }
