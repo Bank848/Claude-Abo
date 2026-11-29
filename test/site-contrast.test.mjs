@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
 const css = await readFile(new URL('../site/style.css', import.meta.url), 'utf8');
 
@@ -9,8 +9,7 @@ function tokens(block) {
   for (const m of block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)) out[m[1]] = m[2];
   return out;
 }
-const light = tokens(css.slice(css.indexOf(':root {'), css.indexOf('@media (prefers-color-scheme: dark)')));
-const dark = tokens(css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf('* { box-sizing')));
+const dark = tokens(css.slice(css.indexOf(':root {'), css.indexOf('* { box-sizing')));
 
 const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 function lum(hex) {
@@ -32,18 +31,22 @@ const TEXT = [
   ['warn', 'bg', 4.5], ['warn', 'surface', 4.5], ['pencil', 'bg', 4.5], ['pencil', 'surface', 4.5],
 ];
 
-test('both schemes are declared and there is no theme toggle to drift from the OS', () => {
-  assert.match(css, /color-scheme: light;/);
+test('the site is dark only: one set of tokens, no scheme switching and no theme toggle', async () => {
+  assert.equal(css.match(/:root[^{]*\{/g).length, 1);
   assert.match(css, /color-scheme: dark;/);
-  assert.ok(!css.includes('data-theme'));
+  assert.ok(!/color-scheme: light|data-theme/.test(css));
+  const dir = new URL('../site/', import.meta.url);
+  for (const f of (await readdir(dir)).filter((n) => /\.(css|mjs)$/.test(n))) {
+    assert.ok(!/prefers-color-scheme|data-theme/.test(await readFile(new URL(f, dir), 'utf8')), f);
+  }
+  const head = await readFile(new URL('partials/head.html', dir), 'utf8');
+  assert.match(head, /<meta name="color-scheme" content="dark">/);
 });
 
-for (const [name, set] of [['light', light], ['dark', dark]]) {
-  test(`site colours meet WCAG AA in ${name}`, () => {
-    for (const [fg, bg, min] of TEXT) {
-      assert.ok(set[fg] && set[bg], `${name}: missing --${fg} or --${bg}`);
-      const r = ratio(set[fg], set[bg]);
-      assert.ok(r >= min, `${name}: --${fg} on --${bg} is ${r.toFixed(2)}, needs ${min}`);
-    }
-  });
-}
+test('site colours meet WCAG AA', () => {
+  for (const [fg, bg, min] of TEXT) {
+    assert.ok(dark[fg] && dark[bg], `missing --${fg} or --${bg}`);
+    const r = ratio(dark[fg], dark[bg]);
+    assert.ok(r >= min, `--${fg} on --${bg} is ${r.toFixed(2)}, needs ${min}`);
+  }
+});
