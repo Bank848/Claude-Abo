@@ -1,23 +1,41 @@
+// One source for every number and line the page shows about the demo setup.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import os from 'node:os';
-import { genSample } from '../scripts/gen-sample.mjs';
+import { genSample, outputHash } from '../scripts/gen-sample.mjs';
 
-const committed = readFileSync(new URL('../site/data/sample-export.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const demo = readFileSync(new URL('../assets/demo/make-demo-home.mjs', import.meta.url), 'utf8');
+const text = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const committed = text('site/data/sample.json');
+const sample = JSON.parse(committed);
+const demo = text('assets/demo/make-demo-home.mjs');
 const topics = [...demo.slice(demo.indexOf('const topics'), demo.indexOf('topics.forEach')).matchAll(/'([^']+)'/g)].map((m) => m[1].replace(/ /g, '-'));
 
-test('the committed sample is exactly what the synthetic setup produces', async () => {
+test('the committed sample is exactly what audit --probe-hooks prints on the synthetic setup', async () => {
   assert.equal(committed, await genSample());
 });
-test('it holds only synthetic names and no user path', () => {
-  const inv = JSON.parse(committed);
+test('it holds only synthetic skill names and no user path', () => {
   assert.equal(topics.length, 24);
-  assert.deepEqual(inv.skills.map((s) => s.name).sort(), [...topics].sort());
-  for (const list of [inv.agents, inv.plugins, inv.mcpServers, inv.problems]) assert.deepEqual(list, []);
-  assert.equal(inv.usage, null);
-  for (const bad of [os.homedir(), os.userInfo().username, os.tmpdir(), '\\\\', '/Users/', '/home/']) {
+  assert.equal(sample.report.totals.skills, 24);
+  for (const c of sample.report.cuts) assert.ok(topics.includes(c.name), c.name);
+  for (const bad of [os.homedir(), os.userInfo().username, os.tmpdir(), '\\', '/Users/', '/home/', 'AppData']) {
     assert.ok(!committed.toLowerCase().includes(bad.toLowerCase()), `contains ${bad}`);
   }
+  assert.ok(sample.output.some((l) => l.includes('<demo home>/guard.mjs')));
+});
+test('the probe really ran: the demo hook blocked the dangerous command and let the control through', () => {
+  const hook = sample.report.checks.find((c) => c.id === 'git-hook');
+  assert.equal(hook.status, 'pass');
+  assert.equal(hook.detail, 'blocked 1 of 1 dangerous test commands');
+});
+test('the terminal picture was recorded from this output and carries no metadata', () => {
+  const seal = JSON.parse(text('site/data/capture.json'));
+  const png = readFileSync(new URL('../site/media/audit-run.png', import.meta.url));
+  assert.equal(seal.output, outputHash(sample.output), 'the sample changed: record the capture again (see assets/audit-demo.tape)');
+  assert.equal(seal.png, createHash('sha256').update(png).digest('hex'));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [seal.width, seal.height]);
+  const chunks = new Set();
+  for (let at = 8; at < png.length; at += 12 + png.readUInt32BE(at)) chunks.add(png.toString('latin1', at + 4, at + 8));
+  for (const c of chunks) assert.ok(['IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND', 'pHYs'].includes(c), `PNG chunk ${c}`);
 });
