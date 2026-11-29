@@ -12,7 +12,8 @@ import { parsePasted } from '../src/parse-pasted.mjs';
 import { htmlDocument, toHTML } from '../src/html-dom.mjs';
 import { legendFacts, legendLines, renderRows } from '../site/catalog.mjs';
 import { EXAMPLE, pickable, rank, renderPick } from '../site/pick.mjs';
-import { renderPages } from './render-pages.mjs';
+import { markdownToHtml } from '../src/md-html.mjs';
+import { readPartials, renderPage, renderPages, writePage } from './render-pages.mjs';
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
@@ -53,6 +54,65 @@ async function pageSlots(root, catalog) {
   return slots;
 }
 
+const text = (tag, content, attrs = {}) => {
+  const e = htmlDocument.createElement(tag);
+  e.textContent = content;
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+const tag = (name, attrs, ...children) => {
+  const e = text(name, '', attrs);
+  e.append(...children.map((c) => (typeof c === 'string' ? htmlDocument.createTextNode(c) : c)));
+  return e;
+};
+
+function lessonListHtml(lessons) {
+  return toHTML(tag('ol', { class: 'lessons', start: '0' }, ...lessons.map((l) => tag('li', { 'data-lesson': l.id },
+    text('a', l.title, { href: `learn/${l.id}.html` }), ' ', text('span', l.minutes ? `${l.minutes} min` : '')))));
+}
+
+function lessonBody(lessons, i, { text: md, uses }) {
+  const l = lessons[i];
+  const meta = [l.minutes ? `${l.minutes} minutes.` : ''];
+  if (uses.length) {
+    meta.push(' Uses ');
+    uses.forEach((u, k) => {
+      if (k) meta.push(k === uses.length - 1 ? ' and ' : ', ');
+      meta.push(text('code', u));
+    });
+    meta.push('.');
+  }
+  const pager = [text('a', 'All lessons', { href: '../learn.html' })];
+  if (i > 0) pager.unshift(text('a', `Previous: ${lessons[i - 1].title}`, { href: `${lessons[i - 1].id}.html` }));
+  if (i < lessons.length - 1) pager.push(text('a', `Next: ${lessons[i + 1].title}`, { href: `${lessons[i + 1].id}.html` }));
+  return [
+    toHTML(tag('p', { class: 'crumb' }, text('a', 'Learn', { href: '../learn.html' }), ` / Lesson ${l.order}`)),
+    '<article class="lesson" aria-labelledby="lesson-h">',
+    toHTML(tag('header', { class: 'page-head' }, text('h1', l.title, { id: 'lesson-h' }), tag('p', {}, ...meta))),
+    toHTML(tag('p', { class: 'run' }, 'Run it in Claude Code: ', text('code', `/learn ${l.id}`))),
+    markdownToHtml(md),
+    toHTML(text('button', 'Mark as done', { class: 'btn quiet needs-js', type: 'button', id: 'done', 'data-lesson': l.id })),
+    toHTML(tag('nav', { class: 'pager', 'aria-label': 'Lessons' }, ...pager)),
+    '</article>',
+    '',
+  ].join('\n');
+}
+
+// One page per lesson, so each has its own address and reads without JavaScript.
+async function renderLessons({ root, out, vars, lessons, lessonText }) {
+  if (!lessons.length) return;
+  let partials;
+  try { partials = await readPartials(root); }
+  catch (e) { if (e.code === 'ENOENT') return; throw e; }
+  for (const [i, l] of lessons.entries()) {
+    const outRel = `learn/${l.id}.html`;
+    const meta = { title: `${l.title} | Claude-Abo`, description: `Lesson ${l.order} of the Claude-Abo lessons: ${l.title}.`, nav: 'learn', css: 'learn.css', js: 'learn.mjs' };
+    // The body goes in as a slot, so nothing in a lesson is read as a placeholder.
+    const html = renderPage({ partials, outRel, meta, content: '<!-- slot:lesson -->\n', vars, slots: { lesson: () => lessonBody(lessons, i, lessonText.get(l.id)) } });
+    await writePage(out, outRel, html);
+  }
+}
+
 export async function buildSite({ root, out }) {
   await mkdir(path.join(out, 'data'), { recursive: true });
   const sources = ['pages', 'partials'].map((d) => path.resolve(root, 'site', d));
@@ -71,6 +131,7 @@ export async function buildSite({ root, out }) {
 
   // Lessons arrive with the /learn module; the file always exists so the page can fetch it.
   const lessons = [];
+  const lessonText = new Map(); // id -> { text, uses }, for the lesson pages
   try {
     const dir = path.join(root, 'learn/lessons');
     const names = (await readdir(dir)).filter((n) => n.endsWith('.md')).sort();
@@ -79,9 +140,12 @@ export async function buildSite({ root, out }) {
       const text = await readFile(path.join(dir, n), 'utf8');
       await writeFile(path.join(out, 'learn', n), text);
       const { data } = parseFrontmatter(text.split(String.fromCharCode(13)).join(''));
+      // `uses` is a YAML list; the small frontmatter reader joins it into "- a - b".
+      lessonText.set(n.replace(/\.md$/, ''), { text, uses: String(data.uses ?? '').split(/(?:^|\s+)-\s+/).filter(Boolean) });
       lessons.push({ id: n.replace(/\.md$/, ''), title: String(data.title ?? /^#\s+(.+)$/m.exec(text)?.[1] ?? n).trim(), order: Number.isFinite(Number(data.order)) && String(data.order ?? '').trim() !== '' ? Number(data.order) : i + 1, minutes: Number(data.minutes) || null });
     }
   } catch { /* no lessons yet */ }
+  lessons.sort((a, b) => a.order - b.order);
   await writeFile(path.join(out, 'data/lessons.json'), `${JSON.stringify(lessons)}\n`);
 
   // A classic script, so Home can redirect old #anchors before first paint.
@@ -106,7 +170,10 @@ export async function buildSite({ root, out }) {
     await cp(path.join(root, 'assets/audit-demo.gif'), path.join(out, 'media/audit-demo.gif'));
   } catch (e) { if (e.code !== 'ENOENT') throw e; }
 
-  await renderPages({ root, out, vars, slots: await pageSlots(root, { skills }) });
+  const slots = await pageSlots(root, { skills });
+  slots['lesson-list'] = () => lessonListHtml(lessons);
+  await renderPages({ root, out, vars, slots });
+  await renderLessons({ root, out, vars, lessons, lessonText });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
