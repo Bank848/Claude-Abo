@@ -20,8 +20,7 @@ Items marked *(summary)* came from a model-extracted summary of a long page, not
 
 ## Decisions that follow
 
-- `SKILL_LISTING_CHAR_BUDGET` ships as `null` (no cap modelled) until the default is confirmed
-  and calibrated in Task 9. The report says so.
+- The default listing budget is not documented, so `SKILL_LISTING_CHAR_BUDGET` is a fit (see Calibration).
 - The collector truncates each description (+ `when_to_use`) at 1,536 characters before estimating tokens.
 - MCP is not measured offline (deferred loading); the audit reports server counts only.
 - Any "reduces context by X%" claim must come from `/context` before vs after, never from the estimate.
@@ -32,17 +31,47 @@ Each session loads a fixed amount of text before you type anything. The audit es
 
 - CLAUDE.md files and the memory index (first 200 lines), with `@import` followed up to 4 hops.
 - Skill descriptions (name, `description`, `when_to_use`), each cut at 1,536 characters.
-- Agent descriptions.
+- Agent descriptions, from your own `agents/` folder and from enabled plugins.
 
 MCP servers are counted, not measured: their tool definitions are deferred, so tokens only show up in `/context`.
-Tokens are estimated as ASCII characters / 4 plus other characters / 1.5.
+Tokens are estimated as ASCII characters / 2.9 plus other characters / 1.5.
 
 ## Estimate and listing cap
 
-The headline is `fixed tokens` with a likely range of minus and plus 25% (`ESTIMATE_ERROR`, a placeholder until
-calibration in Task 9). The skill listing cap is not modelled (`SKILL_LISTING_CHAR_BUDGET = null`) because the
-default is not documented. If you pass a cap, skills past it count as zero and cutting them is reported as
-saving nothing. Pass `--context-tokens N` with the number from `/context` to see the estimate next to the real figure.
+The headline is `fixed tokens` with a likely range of minus and plus 10% (`ESTIMATE_ERROR`). Skill
+descriptions are added up in listing order until `SKILL_LISTING_CHAR_BUDGET` (20,000 characters) is used.
+Skills past it count as zero, and cutting them is reported as saving nothing. Pass `--context-tokens N`
+with the number from `/context` to see the estimate next to the real figure.
+
+## Calibration
+
+Measured on 2026-11-29 with Claude Code 2.1.303 and `claude -p "/context"` in an empty folder, one run per
+setup. The figures compared are memory files, skills (without the built-in ones) and custom agents.
+
+| Setup | Skills installed | Estimate | `/context` | `/context` against estimate |
+|---|---|---|---|---|
+| Small, synthetic | 10 | 1,561 | 1,616 | +4% |
+| Medium, synthetic | 60 | 7,690 | 8,180 | +6% |
+| Large, one real setup | 829 | 45,119 | 46,548 | +3% |
+
+Per category: memory files were within 1% on all three. Skills were +8% and +12% on the synthetic setups.
+On the large setup, custom agents were +25%.
+
+How to read this:
+
+- The constants were chosen from these same three setups, so the table shows how well they fit. It does not
+  show how far off the estimate will be on a setup that was not measured.
+- The listing budget rests on the large setup alone, so its -2% there is true by construction. The real
+  budget seems to depend on the model's context window (the large setup ran with a 350k window, the
+  synthetic ones with 1M), and the estimate does not model that.
+- The large setup's skill figure is the `/context` skills total minus the built-in skills measured in an
+  empty setup. Per-skill rows are rounded and do not add up to the category total once the cap applies.
+- The synthetic setups were loaded as project config with `--setting-sources project`, not as separate
+  user config folders. They have no plugins or MCP servers. Their files come from
+  `scripts/gen-calibration.mjs`, and `test/calibration.test.mjs` pins the estimate to their figures.
+- Built-in skills, the system prompt and tools are not counted.
+
+An estimate is not a measurement. To prove a saving, compare `/context` before and after.
 
 ## Checklist
 

@@ -43,6 +43,13 @@ function basic() {
   return { base, home, cwd, cfg };
 }
 
+test('counts agents from enabled plugins only', async () => {
+  const { home, cwd, cfg } = basic();
+  put(cfg, 'plugins/cache/p/v1.1.0/agents/helper.md', skillMd('helper', 'Helps with a thing'));
+  put(cfg, 'plugins/cache/q/v1/agents/off.md', skillMd('off', 'Disabled plugin agent'));
+  const inv = await collectInventory({ home, cwd, env: {} });
+  assert.deepEqual(inv.agents.map((a) => [a.name, a.origin]), [['helper', 'plugin:p@mk']]);
+});
 test('counts 2 user skills', async () => {
   const { home, cwd } = basic();
   const inv = await collectInventory({ home, cwd, env: {} });

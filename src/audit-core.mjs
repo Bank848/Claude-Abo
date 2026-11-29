@@ -2,8 +2,8 @@
 // Pure analysis of an Inventory. No fs, no network, no clock. The CLI and the site both import it.
 // There is no score and no grade: the headline is estimated tokens plus a cut list.
 
-export const SKILL_LISTING_CHAR_BUDGET = null; // unverified default (see docs/audit-method.md); null = no cap modelled
-export const ESTIMATE_ERROR = { low: 0.25, high: 0.25 }; // placeholder until Task 9 publishes the measured range
+export const SKILL_LISTING_CHAR_BUDGET = 20000; // fitted to one large setup, see docs/audit-method.md; null = no cap
+export const ESTIMATE_ERROR = { low: 0.1, high: 0.1 }; // worst measured total error was 6%, see docs/audit-method.md
 export const LONG_DESCRIPTION_CHARS = 1024;
 export const SHORT_DESCRIPTION_CHARS = 40;
 export const BIG_CLAUDEMD_TOKENS = 8000;
