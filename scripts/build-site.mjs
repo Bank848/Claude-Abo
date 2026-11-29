@@ -52,6 +52,8 @@ function pageData({ skills, lessons, sample, sampleExport, capture, calibration 
     nonMit: skills.length - mit,
     totalMinutes: lessons.reduce((sum, l) => sum + (l.minutes ?? 0), 0),
     firstLesson: lessons[0]?.id ?? '',
+    // Words for the share picture; the numbers are added when there is a sample.
+    ogAlt: 'Claude-Abo: See what your setup costs Claude before you type.',
   };
   const link = (s) => `<a href="#s-${escapeHtml(s.name)}">${escapeHtml(s.name)}</a>`;
   const slots = {
@@ -83,6 +85,7 @@ function pageData({ skills, lessons, sample, sampleExport, capture, calibration 
       cutName: escapeHtml(cuts[0].name),
       cutTokens: n(cuts[0].estTokens),
     });
+    vars.ogAlt += ` A token bar shows about ${n(totals.fixedTokens)} tokens per session, an estimate from a synthetic sample setup.`;
     slots['hero-bar'] = () => heroBar(sample);
     slots['terminal-text'] = () => terminalText(sample.output);
   }

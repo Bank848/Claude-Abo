@@ -24,10 +24,12 @@ test('the card source says what the page says, with the sample numbers labelled 
   const html = await buildOgHtml({ root });
   assert.equal(headline, 'See what your setup costs Claude before you type.');
   const shown = words(html);
-  for (const part of [headline, 'Claude-Abo', '~3,155 tokens per session', 'CLAUDE.md 1,185', 'Skills (24) 1,970', 'Estimate from a synthetic sample setup, not a measurement.']) {
+  for (const part of [headline, 'Claude-Abo', '~3,155 tokens per session', 'CLAUDE.md 1,185', 'Skills (24) 1,970', 'likely 2,840 to 3,471', 'Estimate from a synthetic sample setup, not a measurement.']) {
     assert.ok(shown.includes(part), part);
   }
   assert.match(html, /<svg class="hero-bar"/);
+  // No mark without words beside it: the bar's cut segment and range whisker are not drawn here.
+  assert.match(html, /\.hero-bar \.b-cut, \.hero-bar \.range \{ display: none; \}/);
   assert.ok(!/picks the skill/i.test(html));
 });
 

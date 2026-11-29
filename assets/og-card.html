@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Source of site/og-card-1200x630.png. scripts/render-og.mjs fills the double-brace fields from the
+     site (headline, colour tokens, sample numbers) and photographs it. It is not part of the site. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude-Abo share card</title>
+<style>
+{{tokens}}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); position: relative; padding: 48px 72px 0 128px; }
+body::before { content: ""; position: absolute; left: 80px; top: 0; bottom: 0; width: 4px; background: var(--margin); }
+.brand { font: 600 40px/1.2 var(--serif); color: var(--accent); }
+h1 { margin-top: 14px; max-width: 1000px; font: 600 72px/1.14 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+.slip { margin-top: 30px; background: var(--surface); border: 2px solid var(--line); border-radius: 8px; padding: 20px 32px 22px; }
+.big { display: flex; align-items: baseline; gap: 16px; font: 600 52px/1.15 var(--serif); }
+.big .likely { margin-left: auto; font-size: 28px; }
+.big small { font: 400 30px var(--font); color: var(--muted); }
+.hero-bar { display: block; width: 100%; height: 54px; margin-top: 10px; }
+.hero-bar .b-track { fill: var(--rule); }
+.hero-bar .b-mem { fill: var(--accent); }
+.hero-bar .b-sk { fill: var(--tile); stroke: var(--tile-b); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.hero-bar .b-cut, .hero-bar .range { display: none; }
+.keys { display: flex; gap: 44px; margin-top: 6px; font-size: 28px; }
+.keys span::before { content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 10px; border-radius: 3px; background: var(--accent); }
+.keys .sk::before { background: var(--tile); outline: 2px solid var(--tile-b); }
+.note { margin-top: 20px; font-size: 28px; color: var(--muted); }
+</style>
+</head>
+<body>
+<p class="brand">Claude-Abo</p>
+<h1>{{headline}}</h1>
+<div class="slip">
+<p class="big">~{{total}} <small>tokens per session</small> <small class="likely">likely {{low}} to {{high}}</small></p>
+{{bar}}
+<p class="keys"><span>CLAUDE.md {{memory}}</span> <span class="sk">Skills ({{skillCount}}) {{skillTokens}}</span></p>
+</div>
+<p class="note">Estimate from a synthetic sample setup, not a measurement.</p>
+</body>
+</html>
