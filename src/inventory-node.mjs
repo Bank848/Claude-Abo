@@ -174,14 +174,21 @@ export async function collectWithRaw(opts = {}) {
   await collectSkills(path.join(config, 'skills'), 'user', 'user skills');
   await collectSkills(path.join(cwd, '.claude', 'skills'), 'project', 'project skills');
 
-  try {
-    for (const e of await readdir(path.join(config, 'agents'), { withFileTypes: true })) {
-      if (!e.isFile() || !e.name.endsWith('.md')) continue;
-      const text = await readText(path.join(config, 'agents', e.name));
-      const { data } = parseFrontmatter(text ?? '');
-      inv.agents.push({ name: data.name || e.name.replace(/\.md$/, ''), origin: 'user', descTokens: estimateTokens(data.description ?? '') });
+  async function collectAgents(dir, origin) {
+    let entries = [];
+    try {
+      entries = await readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
     }
-  } catch { /* no agents folder */ }
+    for (const e of entries) {
+      if (!e.isFile() || !e.name.endsWith('.md')) continue;
+      const text = await readText(path.join(dir, e.name));
+      const { data } = parseFrontmatter(text ?? '');
+      inv.agents.push({ name: data.name || e.name.replace(/\.md$/, ''), origin, descTokens: estimateTokens(data.description ?? '') });
+    }
+  }
+  await collectAgents(path.join(config, 'agents'), 'user');
 
   // ---- plugins (only the installPath listed in installed_plugins.json)
   const installed = await readJson(path.join(config, 'plugins', 'installed_plugins.json'), 'installed_plugins.json');
@@ -196,6 +203,7 @@ export async function collectWithRaw(opts = {}) {
       await collectSkills(path.join(installPath, 'skills'), `plugin:${id}`, `plugin ${id}`);
       skillCount = inv.skills.length - before;
       if (!enabled) inv.skills.length = before; // listed, but not counted while disabled
+      if (enabled) await collectAgents(path.join(installPath, 'agents'), `plugin:${id}`);
       const mcp = await readJson(path.join(installPath, '.mcp.json'), `plugin ${id} .mcp.json`);
       const servers = mcp?.mcpServers ?? mcp ?? {};
       for (const name of Object.keys(servers)) {
