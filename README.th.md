@@ -1,10 +1,10 @@
 [English](README.md) | **ภาษาไทย** | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:a85f9d675518 -->
+<!-- abo:source-hash:617335ac322e -->
 
 # Claude-Abo
 
 สมุดบันทึก skill สำหรับ Claude Code: ทุก skill มีแหล่งที่มา license และสถานะกำกับ และ Claude เลือก skill ที่ใช่เองจากคำอธิบายหนึ่งบรรทัดของ skill โดยไม่ต้องพิมพ์คำสั่ง
-บรรทัดนั้นกิน context ทุก session เหมือนกัน คำสั่งเดียวประเมินต้นทุนเป็น token (เทียบกับตัวเลขจริงจาก `/context`) และบอกว่าควรตัดอะไร ส่วน catalog มี 68 skills พร้อม license วันที่ทดสอบ และปัญหาที่รู้อยู่แล้วของแต่ละตัว
+บรรทัดนั้นกิน context ทุก session เหมือนกัน คำสั่งเดียวประเมินต้นทุนเป็น token (เทียบกับตัวเลขจริงจาก `/context`) และบอกว่าควรตัดอะไร ส่วน repo นี้ bundle ไว้ 68 skills ทุกตัวระบุแหล่งที่มาและ license ส่วนปัญหาที่รู้อยู่แล้วจะแสดงเฉพาะตัวที่มีบันทึกไว้ และยังไม่มี skill ไหนมีวันที่ทดสอบ
 `npx github:Bank848/Claude-Abo audit`  ·  [เว็บไซต์](https://bank848.github.io/Claude-Abo/)  ·  [Catalog](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

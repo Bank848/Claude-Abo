@@ -1,10 +1,10 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | **한국어** | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:a85f9d675518 -->
+<!-- abo:source-hash:617335ac322e -->
 
 # Claude-Abo
 
 Claude Code용 스킬 노트: 각 스킬에 출처, 라이선스, 상태를 적어 두면 Claude가 스킬의 한 줄 설명을 보고 알맞은 스킬을 스스로 고르므로 명령을 입력할 필요가 없습니다.
-그 한 줄은 세션마다 컨텍스트를 차지합니다. 명령 하나로 그 비용을 토큰으로 추정하고(실제 `/context` 수치와 나란히 표시) 무엇을 줄일지 알려 줍니다. 카탈로그에는 스킬 68개가 있고, 각각 라이선스, 테스트 날짜, 알려진 문제가 붙어 있습니다.
+그 한 줄은 세션마다 컨텍스트를 차지합니다. 명령 하나로 그 비용을 토큰으로 추정하고(실제 `/context` 수치와 나란히 표시) 무엇을 줄일지 알려 줍니다. 저장소에는 스킬 68개가 포함되어 있고, 각각 출처와 라이선스가 적혀 있습니다. 알려진 문제는 기록된 경우에만 표시되며, 아직 테스트 날짜가 있는 스킬은 없습니다.
 `npx github:Bank848/Claude-Abo audit`  ·  [사이트](https://bank848.github.io/Claude-Abo/)  ·  [카탈로그](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

@@ -1,10 +1,10 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | **Português (Brasil)** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:a85f9d675518 -->
+<!-- abo:source-hash:617335ac322e -->
 
 # Claude-Abo
 
 Um caderno de skills para o Claude Code: cada skill aparece com origem, licença e status, e o Claude escolhe sozinho a certa pela descrição de uma linha da skill, sem nenhum comando para digitar.
-Essa linha também custa contexto a cada sessão. Um comando estima o custo em tokens (ao lado do valor real de `/context`) e lista o que cortar; o catálogo tem 68 skills com licença, data de teste e problemas conhecidos de cada uma.
+Essa linha também custa contexto a cada sessão. Um comando estima o custo em tokens (ao lado do valor real de `/context`) e lista o que cortar; o repositório inclui 68 skills, cada uma listada com origem e licença. Os problemas conhecidos aparecem quando foram registrados, e nenhuma skill tem data de teste ainda.
 `npx github:Bank848/Claude-Abo audit`  ·  [Site](https://bank848.github.io/Claude-Abo/)  ·  [Catálogo](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

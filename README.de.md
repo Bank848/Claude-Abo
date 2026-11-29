@@ -1,10 +1,10 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | **Deutsch** | [Русский](README.ru.md)
-<!-- abo:source-hash:a85f9d675518 -->
+<!-- abo:source-hash:617335ac322e -->
 
 # Claude-Abo
 
 Ein Skill-Notizbuch für Claude Code: Jeder Skill ist mit Quelle, Lizenz und Status aufgeführt, und Claude wählt den passenden Skill anhand seiner einzeiligen Beschreibung selbst aus, ganz ohne Befehl.
-Diese Zeile kostet bei jeder Sitzung auch Kontext. Ein Befehl schätzt die Kosten in Tokens (neben dem echten `/context`-Wert) und listet, was sich kürzen lässt; der Katalog enthält 68 Skills mit Lizenz, Testdatum und bekannten Problemen.
+Diese Zeile kostet bei jeder Sitzung auch Kontext. Ein Befehl schätzt die Kosten in Tokens (neben dem echten `/context`-Wert) und listet, was sich kürzen lässt; das Repo enthält 68 Skills, jeder mit Quelle und Lizenz aufgeführt. Bekannte Probleme stehen dort, wo sie erfasst wurden, und noch kein Skill hat ein Testdatum.
 `npx github:Bank848/Claude-Abo audit`  ·  [Website](https://bank848.github.io/Claude-Abo/)  ·  [Katalog](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
