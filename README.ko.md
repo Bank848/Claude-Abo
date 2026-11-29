@@ -1,10 +1,14 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | **한국어** | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-Claude Code용 스킬 노트: 각 스킬에 출처, 라이선스, 상태를 적어 두면 Claude가 스킬의 한 줄 설명을 보고 알맞은 스킬을 스스로 고르므로 명령을 입력할 필요가 없습니다.
-그 한 줄은 세션마다 컨텍스트를 차지합니다. 명령 하나로 그 비용을 토큰으로 추정하고(실제 `/context` 수치와 나란히 표시) 무엇을 줄일지 알려 줍니다. 저장소에는 스킬 68개가 포함되어 있고, 각각 출처와 라이선스가 적혀 있습니다. 알려진 문제는 기록된 경우에만 표시되며, 아직 테스트 날짜가 있는 스킬은 없습니다.
+**입력하기 전에 내 Claude Code 설정이 얼마나 차지하는지 확인하세요.**
+
+CLAUDE.md, 스킬 설명, 에이전트 설명은 세션마다 컨텍스트를 차지합니다. 명령 하나로 그 비용을 토큰으로 추정하고, 먼저 줄일 항목을 알려 주며, 안전 체크리스트를 출력합니다. Node 22 이상이 필요하고 따로 설치할 것은 없습니다. 추정값은 실측값이 아닙니다. 값을 맞추는 데 사용한 설정 3개에서는 합계가 `/context`와 3~6% 이내였고, 다른 설정에서는 확인하지 않았습니다([방법](docs/audit-method.md#calibration)).
+
+저장소에는 스킬 68개도 포함되어 있으며 각각 출처와 라이선스가 적혀 있고, 8개는 링크로 연결합니다. `/adopt`는 먼저 물어본 다음 고른 항목만 복사합니다. 아직 테스트 날짜가 있는 스킬은 없습니다. 한 사람의 설정이므로 읽어 본 뒤 자신에게 맞게 바꾸세요.
+
 `npx github:Bank848/Claude-Abo audit`  ·  [사이트](https://bank848.github.io/Claude-Abo/)  ·  [카탈로그](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

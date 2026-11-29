@@ -1,10 +1,14 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | **Español** | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-Un cuaderno de skills para Claude Code: cada skill aparece con su origen, licencia y estado, y Claude elige por sí mismo la adecuada a partir de la descripción de una línea de la skill, sin escribir ningún comando.
-Esa línea también cuesta contexto en cada sesión. Un comando estima el coste en tokens (junto a la cifra real de `/context`) y lista qué recortar; el repo incluye 68 skills, cada una con su origen y licencia. Los problemas conocidos aparecen donde se han registrado, y ninguna skill tiene todavía fecha de prueba.
+**Mira cuánto cuesta tu configuración de Claude Code antes de escribir nada.**
+
+Tu CLAUDE.md y las descripciones de tus skills y agentes ocupan contexto en cada sesión. Un comando estima ese coste en tokens, lista qué recortar primero y muestra una lista de comprobación de seguridad. Necesita Node 22 o posterior y no hay que instalar nada. La estimación no es una medición: sus totales quedaron entre un 3 y un 6 % de `/context` en las tres configuraciones usadas para ajustarla, y no se ha comprobado en ninguna otra ([método](docs/audit-method.md#calibration)).
+
+El repositorio incluye además 68 skills, cada una con su origen y licencia, y enlaza a otras 8. `/adopt` pregunta primero y luego copia solo las partes que elijas. Ninguna skill tiene todavía fecha de prueba. Es la configuración de una sola persona, así que léela y adáptala.
+
 `npx github:Bank848/Claude-Abo audit`  ·  [Sitio](https://bank848.github.io/Claude-Abo/)  ·  [Catálogo](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

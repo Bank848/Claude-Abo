@@ -1,10 +1,14 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | **日本語** | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-Claude Code のスキルノート: 各スキルに出典・ライセンス・状態を記し、Claude がスキルの 1 行の説明から適切なスキルを自分で選ぶので、コマンドを打つ必要はありません。
-その 1 行はセッションごとにコンテキストを消費します。コマンド 1 つでそのコストをトークン数で見積もり（実際の `/context` の値と並べて表示）、削る候補を挙げます。リポジトリには 68 個のスキルが同梱されていて、それぞれに出典とライセンスが記載されています。既知の問題は記録があるものにだけ載っており、テスト日が付いたスキルはまだありません。
+**入力を始める前に、あなたの Claude Code 設定が消費する量を確認できます。**
+
+CLAUDE.md、スキルの説明、エージェントの説明は、毎回のセッションでコンテキストを消費します。コマンド 1 つで、そのコストをトークン数で見積もり、最初に削る候補を挙げ、安全チェックリストを表示します。Node 22 以降が必要で、インストールするものはありません。見積もりは実測ではありません。調整に使った 3 つの設定では合計が `/context` との差 3〜6% に収まりましたが、他の設定では確認していません（[方法](docs/audit-method.md#calibration)）。
+
+リポジトリには 68 個のスキルも同梱されていて、それぞれに出典とライセンスが記載されています。ほかに 8 個へのリンクがあります。`/adopt` は先に確認してから、選んだものだけをコピーします。テスト日が付いたスキルはまだありません。これは 1 人の設定なので、読んでから自分に合わせて調整してください。
+
 `npx github:Bank848/Claude-Abo audit`  ·  [サイト](https://bank848.github.io/Claude-Abo/)  ·  [カタログ](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
