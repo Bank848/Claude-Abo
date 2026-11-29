@@ -1,0 +1,41 @@
+/* All motion on the site. Everything is behind the gate, so with reduced motion the pages are still.
+   Content is never animated from invisible: it moves (transform) and is readable from the first frame.
+   One load moment, on Home; no loops, no scroll reveals, no hover motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M0 page change: a short cross-fade in browsers that support it; the header stays put. */
+  @view-transition { navigation: auto; }
+  .top { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* M1 Home load: the margin line is ruled down the page and the sample slip settles. */
+  body.home main::before { animation: rule-down 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  body.home .slip { animation: settle 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
+  /* M2 copied */
+  .copy[data-done] .tick { animation: pop 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+  /* M3 highlighter sweep, only on text a user action has just put there */
+  .sweep::before, .anim .hl::before { animation: sweep 280ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+  /* M4 bars grow */
+  .anim .bar rect { transform-box: fill-box; transform-origin: left center; animation: grow 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .anim .bars li:nth-child(2) .bar rect { animation-delay: 60ms; }
+  .anim .bars li:nth-child(3) .bar rect { animation-delay: 120ms; }
+  .anim .bars li:nth-child(4) .bar rect { animation-delay: 180ms; }
+  /* M5 stamps land after the bars */
+  .anim .stamp { animation: stamp 220ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+  .anim .checks li:nth-child(2) .stamp { animation-delay: 350ms; }
+  .anim .checks li:nth-child(3) .stamp { animation-delay: 400ms; }
+  .anim .checks li:nth-child(4) .stamp { animation-delay: 450ms; }
+  .anim .checks li:nth-child(5) .stamp { animation-delay: 500ms; }
+  /* M7 a skill row opens */
+  .detail { animation: drop 160ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  /* M8 press */
+  .btn, .copy { transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .btn:active, .copy:active { transform: translateY(1px); }
+
+  @keyframes rule-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes settle { from { transform: rotate(-4deg) translateY(10px); } to { transform: rotate(-1deg); } }
+  @keyframes pop { from { transform: scale(.4); } to { transform: scale(1); } }
+  @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes stamp { from { transform: rotate(-12deg) scale(1.35); } to { transform: rotate(-3deg) scale(1); } }
+  @keyframes drop { from { transform: translateY(-4px); } to { transform: none; } }
+}
