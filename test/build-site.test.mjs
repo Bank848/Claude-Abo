@@ -26,19 +26,30 @@ test('build copies only browser-safe src files', () => {
   for (const f of copied) assert.equal(readFileSync(path.join(out, 'src', f), 'utf8').split(/\r?\n/, 1)[0].trim(), '// @browser-safe');
   assert.ok(!copied.includes('intake.mjs'));
 });
-test('index.html has the five slot ids', () => {
-  const html = readFileSync(path.join(out, 'index.html'), 'utf8');
-  for (const id of ['tour', 'catalog', 'audit', 'learn', 'about']) assert.match(html, new RegExp(`<section id="${id}"`));
+const PAGES = ['index.html', '404.html'];
+const htmlFiles = readdirSync(out, { recursive: true }).map((f) => String(f).replace(/\\/g, '/')).filter((f) => f.endsWith('.html'));
+
+test('every page exists and has one h1 and the CSP', () => {
+  for (const f of PAGES) assert.ok(htmlFiles.includes(f), f);
+  for (const f of htmlFiles) {
+    const t = readFileSync(path.join(out, f), 'utf8');
+    assert.equal(t.match(/<h1[ >]/g)?.length, 1, `${f} h1 count`);
+    assert.match(t, /Content-Security-Policy/, f);
+  }
 });
 test('CSP allows no external origin and no external URL is loaded by the site files', () => {
-  const html = readFileSync(path.join(out, 'index.html'), 'utf8');
-  const csp = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
-  assert.match(csp, /default-src 'self'/);
-  assert.ok(!/https?:/.test(csp));
-  for (const f of ['index.html', 'style.css', 'app.mjs']) {
+  for (const f of htmlFiles) {
     const t = readFileSync(path.join(out, f), 'utf8');
-    assert.ok(!/(src|href)=["']https?:/.test(t.replace(/<a [^>]*href="https:\/\/github\.com[^"]*"[^>]*>/g, '')), f);
-    assert.ok(!/@import|url\(\s*["']?https?:/.test(t), f);
+    const csp = /Content-Security-Policy" content="([^"]+)"/.exec(t)[1];
+    assert.match(csp, /default-src 'self'/, f);
+    assert.ok(!/https?:|unsafe/.test(csp), f);
+    // Links (<a>) and the canonical URL are navigation, not loads.
+    const loads = t.replace(/<a [^>]*>/g, '').replace(/<link rel="canonical"[^>]*>/g, '');
+    assert.ok(!/(src|href)=["']https?:/.test(loads), f);
+    assert.ok(!/<style[ >]|<[^>]+ style=|<script(?![^>]* src=)|<[^>]+ on[a-z]+=/.test(t), `${f} has inline style or script`);
+  }
+  for (const f of readdirSync(out).filter((n) => /\.(css|mjs|js)$/.test(n))) {
+    assert.ok(!/@import|url\(\s*["']?https?:/.test(readFileSync(path.join(out, f), 'utf8')), f);
   }
 });
 test('site-dom check passes on the real site folder', async () => {

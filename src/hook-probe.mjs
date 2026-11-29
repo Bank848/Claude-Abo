@@ -2,8 +2,8 @@
 // Hooks defined at project level are never run (the collector never puts them in rawHooks).
 import { spawn, spawnSync } from 'node:child_process';
 
-const DANGER = 'git push --force origin main';
-const CONTROL = 'ls';
+export const DANGER = 'git push --force origin main';
+export const CONTROL = 'ls';
 
 function matchesBash(matcher) {
   if (matcher === '' || matcher === '*') return true;

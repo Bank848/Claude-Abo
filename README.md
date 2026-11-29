@@ -3,7 +3,7 @@
 # Claude-Abo
 
 A skill notebook for Claude Code: each skill is listed with its source, license and status, and Claude picks the right one itself from the skill's one-line description, so there is no command to type.
-That line also costs context every session. One command estimates the cost in tokens (next to the real `/context` figure) and lists what to cut; the catalog has 68 skills with license, test date and known issues for each.
+That line also costs context every session. One command estimates the cost in tokens (next to the real `/context` figure) and lists what to cut; the repo bundles 68 skills, each listed with its source and license. Known issues are listed where they are recorded, and no skill has a test date yet.
 `npx github:Bank848/Claude-Abo audit`  ·  [Site](https://bank848.github.io/Claude-Abo/)  ·  [Catalog](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

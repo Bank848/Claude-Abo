@@ -1,0 +1,213 @@
+---
+title: Claude-Abo: see what your Claude Code setup costs
+description: See what your Claude Code setup costs in context before you type anything. One-command audit, a safety hook check, and {{bundled}} bundled skills with source and licence.
+bodyClass: home
+css: page.css
+js: copy.mjs catalog.mjs probe.mjs audit.mjs nav.mjs learn.mjs
+---
+<span id="top"></span>
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <div>
+    <h1 id="hero-h">See what your setup costs Claude before you type.</h1>
+    <p class="lede">One command estimates the tokens your Claude Code config adds to every session.</p>
+    <div class="cmd-box">
+      <code id="cmd">npx github:Bank848/Claude-Abo audit</code>
+      <button class="copy needs-js" type="button" data-copy="cmd"><span class="tick" aria-hidden="true">&#10003;</span><span class="lbl">Copy</span></button>
+    </div>
+    <p class="vh" id="copy-live" aria-live="polite"></p>
+    <p class="cmd-meta">Node 22 or newer. Nothing to install.</p>
+  </div>
+  <figure class="slip" aria-labelledby="hero-cap">
+    <p class="big">~{{sampleTotal}} <small>tokens per session</small></p>
+<!-- slot:hero-bar -->
+    <ul class="keys">
+      <li class="k-mem">CLAUDE.md {{sampleMemory}}</li>
+      <li class="k-sk">Skills ({{sampleSkillCount}}) {{sampleSkillTokens}}</li>
+      <li class="k-cut">Cut first: {{cutName}} ~{{cutTokens}}</li>
+      <li class="k-range">Likely {{sampleLow}} to {{sampleHigh}}</li>
+    </ul>
+    <figcaption id="hero-cap">Sample from a synthetic setup. An estimate, not a measurement.</figcaption>
+  </figure>
+</section>
+
+<section id="audit" aria-labelledby="audit-h">
+  <span id="tour"></span>
+  <h2 id="audit-h">One run, three answers.</h2>
+  <p class="lede">How big your setup is, what to cut first, and whether your safety hook works.</p>
+  <div class="two">
+    <figure class="shot-wide">
+      <div class="shot">
+        <a href="{{root}}media/audit-run.png">
+<!-- slot:terminal-shot -->
+        </a>
+        <span class="call c1" aria-hidden="true">1</span><span class="call c2" aria-hidden="true">2</span><span class="call c3" aria-hidden="true">3</span>
+      </div>
+      <figcaption>A real run of <code>audit --probe-hooks</code> on a synthetic demo setup. Select the picture for full size.</figcaption>
+    </figure>
+    <figure class="shot-narrow">
+<!-- slot:terminal-text -->
+      <figcaption>Lines from a real run of <code>audit --probe-hooks</code> on a synthetic demo setup.</figcaption>
+    </figure>
+    <div>
+      <ol class="reads">
+        <li><b>Size</b> <span>tokens loaded before you type</span></li>
+        <li><b>Cut first</b> <span>the longest descriptions</span></li>
+        <li><b>Safety</b> <span>five checks, with a real hook test</span></li>
+      </ol>
+      <details>
+        <summary>Paste your own export instead</summary>
+        <div>
+          <p>Run <code>npx github:Bank848/Claude-Abo audit --export setup.json</code>, then paste that file here. A plain list of skill names also works, with fewer checks. The report is made on this page; your paste is not sent anywhere. Names that are not in the public catalog are renamed in the export.</p>
+          <noscript><p>Analysing a paste needs JavaScript.</p></noscript>
+          <div class="field">
+            <label for="paste">Your paste</label>
+            <textarea id="paste" rows="6" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+          <div class="field">
+            <label for="ctx">Your /context total (optional)</label>
+            <input id="ctx" type="number" min="1" inputmode="numeric">
+          </div>
+          <p class="needs-js"><button class="btn primary" type="button" id="analyze">Analyze</button></p>
+          <p class="fine" id="form-msg" aria-live="polite"></p>
+          <div class="result" id="report" hidden></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="duo">
+    <figure id="probe" aria-labelledby="probe-h">
+      <h3 id="probe-h">Does your hook stop a force push?</h3>
+      <p class="lede"><code>--probe-hooks</code> sends your hook these two commands as a test. The commands themselves never run.</p>
+      <ul class="lanes" id="lanes">
+        <li class="lane lane-danger"><code class="chip danger">git push --force origin main</code><span class="wire" aria-hidden="true"></span><span class="hook">your hook</span><span class="wire" aria-hidden="true"></span><span class="verdict stopped">blocked</span></li>
+        <li class="lane"><code class="chip">ls</code><span class="wire" aria-hidden="true"></span><span class="hook">your hook</span><span class="wire" aria-hidden="true"></span><span class="verdict passed">let through</span></li>
+      </ul>
+      <button class="btn quiet replay" type="button" id="probe-run" hidden>Run it again</button>
+      <figcaption>What a working guard hook does. The demo setup's hook did both.</figcaption>
+    </figure>
+    <figure aria-labelledby="local-h">
+      <h3 id="local-h">Your setup stays on your machine.</h3>
+      <p class="lede">The command reads your files locally and prints the report in your terminal.</p>
+      <ol class="flow" aria-label="What the command does">
+        <li class="box">your config <code>~/.claude</code></li>
+        <li class="box">audit on your computer</li>
+        <li class="box">report in your terminal</li>
+      </ol>
+      <div class="blocked" role="img" aria-label="From this page, requests to any other server are blocked.">
+        <span class="box">this page</span><span class="barred"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="box cloud">any other server</span>
+      </div>
+      <figcaption>The page's security policy blocks requests to any other site (<code>connect-src 'self'</code>).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="catalog" aria-labelledby="cat-h">
+  <h2 id="cat-h">{{skills}} skills, sized by what they cost.</h2>
+  <p class="lede">Each square is a skill. A bigger square means a longer description, loaded every session.</p>
+  <div class="finder" id="finder" hidden>
+    <div class="field">
+      <label for="q">Describe the job</label>
+      <input id="q" type="search" autocomplete="off" placeholder="for example: review a pull request" aria-describedby="q-help">
+    </div>
+    <p class="help" id="q-help">Matches words in names and summaries. Claude reads the descriptions more carefully.</p>
+    <p class="live" id="q-live" role="status"></p>
+    <ul class="picks" id="picks" aria-label="Best matches"></ul>
+  </div>
+  <ul class="legend">
+    <li><span class="lg lg-small" aria-hidden="true"></span><span class="lg lg-large" aria-hidden="true"></span>size in tokens</li>
+    <li><span class="lg lg-linked" aria-hidden="true"></span>dashed: linked upstream, not counted</li>
+    <li><span class="lg lg-issue" aria-hidden="true"></span>dot: has known issues</li>
+  </ul>
+  <p class="honest">{{testedLine}} {{issues}} list known issues: open a square to read them. {{bundled}} are bundled in this repo and {{pointers}} link to the upstream project.</p>
+  <div class="map-wrap">
+    <div class="map" id="map">
+<!-- slot:skill-map -->
+    </div>
+    <aside class="panel" id="panel" aria-label="Skill details">
+      <p class="card-0">Pick a square to see what it does, its licence and any known issues.</p>
+<!-- slot:skill-cards -->
+      <a class="back" href="#map">Back to the squares</a>
+    </aside>
+  </div>
+  <details class="all">
+    <summary>All {{skills}} skills as a list</summary>
+    <div class="table-wrap">
+<!-- slot:skill-list -->
+    </div>
+  </details>
+
+  <figure class="picked-fig" id="picked" aria-labelledby="picked-h">
+    <h3 id="picked-h">How a skill gets picked</h3>
+    <ol class="picked">
+      <li class="step"><p>At the start of a session Claude sees each skill's name and description.</p>
+<!-- slot:pick-listing -->
+      </li>
+      <li class="step"><p>You ask for something:</p><p class="bubble">Write a launch post</p></li>
+      <li class="step doc"><p>Claude loads the skill whose description fits, in full: <code>english-writing-anti-ai-tell/SKILL.md</code></p></li>
+    </ol>
+    <figcaption>An illustration from lesson 1, not a measurement. The lines are the short summaries from this catalog. <a href="{{root}}learn/{{firstLesson}}.html">Read the lesson</a></figcaption>
+  </figure>
+</section>
+
+<section id="learn" aria-labelledby="learn-h">
+  <h2 id="learn-h">{{lessonsWord}} short lessons.</h2>
+  <p class="lede">{{totalMinutes}} minutes in all, built from the files in this repo. Each opens on its own page.</p>
+  <ol class="track">
+<!-- slot:lesson-track -->
+  </ol>
+</section>
+
+<section id="about" aria-labelledby="about-h">
+  <h2 id="about-h">One person's setup, shared to read.</h2>
+  <p class="lede">Copy only what you need with <code>/adopt</code>, which asks first. Do not run the setup as-is.</p>
+  <div class="facts">
+    <figure><h3>Where each skill lives</h3>
+<!-- slot:waffle-source -->
+      <figcaption>{{bundled}} bundled here, {{pointers}} linked upstream</figcaption>
+    </figure>
+    <figure><h3>Licence</h3>
+<!-- slot:waffle-licence -->
+      <figcaption>{{licenceLine}}</figcaption>
+    </figure>
+    <figure><h3>Test date</h3>
+<!-- slot:waffle-tested -->
+      <figcaption>{{tested}} of {{skills}} skills have a test date</figcaption>
+    </figure>
+  </div>
+  <figure class="acc" aria-labelledby="acc-h">
+    <h3 id="acc-h">How close is the estimate?</h3>
+<!-- slot:accuracy -->
+    <div class="acc-axis" aria-hidden="true"><span></span><span class="acc-scale"><span>10% low</span><span>5%</span><span>exact</span></span><span></span></div>
+    <figcaption>Against <code>/context</code> on the same three setups used to tune it. Not checked on any other.</figcaption>
+  </figure>
+  <details>
+    <summary>How the estimate works</summary>
+    <div>
+      <p>The audit adds up what loads before you type: CLAUDE.md files and the memory index (with <code>@import</code> followed up to 4 hops), skill descriptions, each cut at 1,536 characters, and agent descriptions. Tokens are estimated from characters, with a likely range of minus and plus 10%.</p>
+      <p>MCP servers are counted, not measured: their tool definitions load only when used, so only <code>/context</code> shows them. To prove a saving, compare <code>/context</code> before and after.</p>
+      <p><a href="https://github.com/Bank848/Claude-Abo/blob/main/docs/audit-method.md" rel="noopener noreferrer">The full method and its limits</a></p>
+    </div>
+  </details>
+  <details>
+    <summary>Calibration numbers</summary>
+    <div>
+      <p>Measured on {{calibDate}} with Claude Code {{calibVersion}}, one run per setup. The constants were chosen from these same setups, so being off by {{accuracyRange}} here says how well they fit, not how they will do on your setup.</p>
+      <div class="table-wrap">
+<!-- slot:calibration-table -->
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>Licences that are not MIT</summary>
+    <div>
+<!-- slot:non-mit-list -->
+    </div>
+  </details>
+  <details>
+    <summary>Known issues ({{issues}} skills)</summary>
+    <div>
+<!-- slot:issue-list -->
+    </div>
+  </details>
+</section>

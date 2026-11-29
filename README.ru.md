@@ -1,10 +1,10 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Русский**
-<!-- abo:source-hash:a85f9d675518 -->
+<!-- abo:source-hash:617335ac322e -->
 
 # Claude-Abo
 
 Блокнот навыков для Claude Code: у каждого навыка указаны источник, лицензия и статус, а Claude сам выбирает нужный по однострочному описанию навыка, без всяких команд.
-Эта строка тоже расходует контекст в каждой сессии. Одна команда оценивает расход в токенах (рядом с реальной цифрой из `/context`) и перечисляет, что можно убрать; в каталоге 68 навыков, у каждого есть лицензия, дата проверки и известные проблемы.
+Эта строка тоже расходует контекст в каждой сессии. Одна команда оценивает расход в токенах (рядом с реальной цифрой из `/context`) и перечисляет, что можно убрать; в репозитории 68 навыков, у каждого указаны источник и лицензия. Известные проблемы перечислены там, где они зафиксированы, а даты проверки пока нет ни у одного навыка.
 `npx github:Bank848/Claude-Abo audit`  ·  [Сайт](https://bank848.github.io/Claude-Abo/)  ·  [Каталог](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

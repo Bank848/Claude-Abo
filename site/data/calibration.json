@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "version": "2.1.303",
+  "rows": [
+    { "setup": "Small, synthetic", "skills": 10, "estimate": 1561, "context": 1616 },
+    { "setup": "Medium, synthetic", "skills": 60, "estimate": 7690, "context": 8180 },
+    { "setup": "Large, one real setup", "skills": 829, "estimate": 45119, "context": 46548 }
+  ]
+}
