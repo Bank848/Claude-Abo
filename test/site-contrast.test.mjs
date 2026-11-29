@@ -29,6 +29,14 @@ const TEXT = [
   ['ok', 'bg', 4.5], ['ok', 'surface', 4.5], ['focus', 'bg', 3], ['focus', 'surface', 3],
   ['faint', 'surface', 3], ['faint', 'bg', 3],
   ['warn', 'bg', 4.5], ['warn', 'surface', 4.5], ['pencil', 'bg', 4.5], ['pencil', 'surface', 4.5],
+  ['text', 'tile', 4.5], ['bg', 'mark-text', 4.5],
+];
+// Shapes that carry meaning in the pictures: squares and their outlines, dots, dashed and plain lines.
+// A square's fill is faint on purpose, so its outline is what has to reach 3:1.
+const SHAPES = [
+  ['tile-b', 'bg', 3], ['tile-b', 'surface', 3], ['accent', 'bg', 3], ['accent', 'surface', 3], ['accent', 'tile', 3],
+  ['warn', 'bg', 3], ['warn', 'surface', 3], ['faint', 'bg', 3], ['faint', 'surface', 3], ['margin', 'bg', 3],
+  ['text', 'bg', 3], ['text', 'surface', 3],
 ];
 
 test('the site is dark only: one set of tokens, no scheme switching and no theme toggle', async () => {
@@ -44,7 +52,7 @@ test('the site is dark only: one set of tokens, no scheme switching and no theme
 });
 
 test('site colours meet WCAG AA', () => {
-  for (const [fg, bg, min] of TEXT) {
+  for (const [fg, bg, min] of [...TEXT, ...SHAPES]) {
     assert.ok(dark[fg] && dark[bg], `missing --${fg} or --${bg}`);
     const r = ratio(dark[fg], dark[bg]);
     assert.ok(r >= min, `--${fg} on --${bg} is ${r.toFixed(2)}, needs ${min}`);

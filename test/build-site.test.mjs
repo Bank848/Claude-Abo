@@ -26,7 +26,7 @@ test('build copies only browser-safe src files', () => {
   for (const f of copied) assert.equal(readFileSync(path.join(out, 'src', f), 'utf8').split(/\r?\n/, 1)[0].trim(), '// @browser-safe');
   assert.ok(!copied.includes('intake.mjs'));
 });
-const PAGES = ['index.html', 'audit.html', 'skills.html', 'learn.html', 'about.html', '404.html'];
+const PAGES = ['index.html', '404.html'];
 const htmlFiles = readdirSync(out, { recursive: true }).map((f) => String(f).replace(/\\/g, '/')).filter((f) => f.endsWith('.html'));
 
 test('every page exists and has one h1 and the CSP', () => {

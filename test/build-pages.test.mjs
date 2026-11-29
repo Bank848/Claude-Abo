@@ -76,14 +76,17 @@ test('an unknown placeholder or slot fails the build', async () => {
 test('a ../ path in front matter is refused', async () => {
   await assert.rejects(build({ 'one.html': page('title: T\ndescription: D\ncss: ../secret.css', '<p></p>') }), /front matter/);
 });
-test('the sample-report slot escapes whatever the data holds', async () => {
-  const root = await fixture({ 'audit.html': page('title: A\ndescription: B', '<h1>A</h1>\n<!-- slot:sample-report -->') });
+test('the terminal-text slot escapes whatever the sample holds', async () => {
+  const root = await fixture({ 'one.html': page('title: A\ndescription: B', '<h1>A</h1>\n<!-- slot:terminal-text -->') });
   await mkdir(path.join(root, 'site/data'), { recursive: true });
-  await writeFile(path.join(root, 'site/data/sample-export.json'), JSON.stringify({ skills: [{ name: '<script>alert(1)</script> <!-- slot:sample-report -->', origin: 'user', descChars: 400, descTokens: 100 }] }));
+  const output = ['Estimated fixed context: <script>alert(1)</script> <!-- slot:terminal-text -->', 'range', '', 'What to cut first', '  -  {{skills}}', '', 'Safety checklist', '  [ok]  x'];
+  const sample = JSON.parse(await readFile(new URL('site/data/sample.json', REPO), 'utf8'));
+  await writeFile(path.join(root, 'site/data/sample.json'), JSON.stringify({ ...sample, output }));
   const out = path.join(root, '_site');
   await buildSite({ root, out });
-  const html = await readFile(path.join(out, 'audit.html'), 'utf8');
+  const html = await readFile(path.join(out, 'one.html'), 'utf8');
   assert.ok(!html.includes('<script>alert(1)'));
-  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &lt;!-- slot:sample-report --&gt;'));
-  assert.equal(html.match(/class="report"/g).length, 1);
+  assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &lt;!-- slot:terminal-text --&gt;'));
+  assert.ok(html.includes('{{skills}}'));
+  assert.equal(html.match(/class="term-text"/g).length, 1);
 });
