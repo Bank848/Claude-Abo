@@ -36,7 +36,7 @@ test('no README says every skill has a test date and known issues', async () => 
 });
 
 test('the Home meta description mentions the audit', async () => {
-  const html = await readFile(path.join(ROOT, 'site/index.html'), 'utf8');
-  const desc = /<meta name="description" content="([^"]+)"/.exec(html);
+  const html = await readFile(path.join(ROOT, 'site/pages/index.html'), 'utf8');
+  const desc = /^description: (.+)$/m.exec(html);
   assert.match(desc?.[1] ?? '', /audit/i);
 });

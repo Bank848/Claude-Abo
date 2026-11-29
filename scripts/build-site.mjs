@@ -1,11 +1,11 @@
 // Builds _site/: static site files, the browser-safe src modules and data/catalog.json. No bundler.
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../src/frontmatter.mjs';
 import { loadManifest } from '../src/manifest.mjs';
 import { estimateTokens } from '../src/tokens.mjs';
+import { renderPages } from './render-pages.mjs';
 
 async function descTokens(root, skill) {
   if (!skill.path) return null;
@@ -15,28 +15,10 @@ async function descTokens(root, skill) {
   } catch { return null; }
 }
 
-// Replaces <!-- include:PATH --> in index.html with the file's text (static markup, no runtime HTML parsing).
-async function includeAssets(root, out) {
-  const file = path.join(out, 'index.html');
-  if (!existsSync(file)) return;
-  let html = await readFile(file, 'utf8');
-  const re = /<!-- include:([A-Za-z0-9_./-]+) -->/g;
-  const parts = [];
-  let last = 0;
-  for (const m of html.matchAll(re)) {
-    parts.push(html.slice(last, m.index));
-    const src = path.join(root, 'site', m[1]);
-    parts.push(m[1].startsWith('assets/') && existsSync(src) ? (await readFile(src, 'utf8')).trim() : '');
-    last = m.index + m[0].length;
-  }
-  parts.push(html.slice(last));
-  await writeFile(file, parts.join(''));
-}
-
 export async function buildSite({ root, out }) {
   await mkdir(path.join(out, 'data'), { recursive: true });
-  await cp(path.join(root, 'site'), out, { recursive: true });
-  await includeAssets(root, out);
+  const sources = ['pages', 'partials'].map((d) => path.resolve(root, 'site', d));
+  await cp(path.join(root, 'site'), out, { recursive: true, filter: (src) => !sources.includes(path.resolve(src)) });
 
   await mkdir(path.join(out, 'src'), { recursive: true });
   for (const f of (await readdir(path.join(root, 'src'))).filter((n) => n.endsWith('.mjs'))) {
@@ -47,8 +29,7 @@ export async function buildSite({ root, out }) {
   const manifest = await loadManifest(path.join(root, 'catalog/skills.json'));
   const skills = [];
   for (const s of manifest.skills) skills.push({ ...s, descTokens: await descTokens(root, s) });
-  const tourClip = existsSync(path.join(root, 'site/media/tour.mp4'));
-  await writeFile(path.join(out, 'data/catalog.json'), `${JSON.stringify({ skills, count: skills.length, tourClip })}\n`);
+  await writeFile(path.join(out, 'data/catalog.json'), `${JSON.stringify({ skills, count: skills.length })}\n`);
 
   // Lessons arrive with the /learn module; the file always exists so the page can fetch it.
   const lessons = [];
@@ -64,6 +45,9 @@ export async function buildSite({ root, out }) {
     }
   } catch { /* no lessons yet */ }
   await writeFile(path.join(out, 'data/lessons.json'), `${JSON.stringify(lessons)}\n`);
+
+  const vars = { skills: skills.length };
+  await renderPages({ root, out, vars, slots: {} });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
