@@ -10,7 +10,7 @@ function tokens(block) {
   return out;
 }
 const light = tokens(css.slice(css.indexOf(':root {'), css.indexOf('@media (prefers-color-scheme: dark)')));
-const dark = tokens(css.slice(css.indexOf(':root[data-theme="dark"]'), css.indexOf('* { box-sizing')));
+const dark = tokens(css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf('* { box-sizing')));
 
 const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 function lum(hex) {
@@ -28,8 +28,15 @@ const TEXT = [
   ['accent', 'bg', 4.5], ['accent', 'surface', 4.5], ['accent-text', 'accent', 4.5],
   ['mark-text', 'mark', 4.5], ['margin', 'surface', 4.5], ['margin', 'bg', 4.5],
   ['ok', 'bg', 4.5], ['ok', 'surface', 4.5], ['focus', 'bg', 3], ['focus', 'surface', 3],
-  ['faint', 'surface', 3],
+  ['faint', 'surface', 3], ['faint', 'bg', 3],
+  ['warn', 'bg', 4.5], ['warn', 'surface', 4.5], ['pencil', 'bg', 4.5], ['pencil', 'surface', 4.5],
 ];
+
+test('both schemes are declared and there is no theme toggle to drift from the OS', () => {
+  assert.match(css, /color-scheme: light;/);
+  assert.match(css, /color-scheme: dark;/);
+  assert.ok(!css.includes('data-theme'));
+});
 
 for (const [name, set] of [['light', light], ['dark', dark]]) {
   test(`site colours meet WCAG AA in ${name}`, () => {
