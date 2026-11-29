@@ -10,6 +10,8 @@ import { renderReport, renderSlip } from '../site/audit-view.mjs';
 import { analyze } from '../src/audit-core.mjs';
 import { parsePasted } from '../src/parse-pasted.mjs';
 import { htmlDocument, toHTML } from '../src/html-dom.mjs';
+import { legendFacts, legendLines, renderRows } from '../site/catalog.mjs';
+import { EXAMPLE, pickable, rank, renderPick } from '../site/pick.mjs';
 import { renderPages } from './render-pages.mjs';
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
@@ -25,7 +27,19 @@ async function descTokens(root, skill) {
 // Pre-rendered parts of pages, so they are there at first paint and without JavaScript.
 // A slot whose data is missing is simply not offered, and a page that asks for it fails the build.
 async function pageSlots(root, catalog) {
-  const slots = {};
+  const el = (tag, text, attrs = {}) => {
+    const e = htmlDocument.createElement(tag);
+    e.textContent = text;
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    return e;
+  };
+  const categories = [...new Set(catalog.skills.map((s) => s.category).filter(Boolean))].sort();
+  const slots = {
+    legend: () => toHTML(...legendLines(legendFacts(catalog.skills)).map((line) => el('p', line))),
+    'category-options': () => toHTML(...categories.map((c) => el('option', c, { value: c }))),
+    'catalog-rows': () => toHTML(...renderRows(htmlDocument, catalog.skills)),
+    'pick-list': () => toHTML(...renderPick(htmlDocument, rank(EXAMPLE, pickable(catalog.skills)))),
+  };
   let text = null;
   try { text = await readFile(path.join(root, 'site/data/sample-export.json'), 'utf8'); }
   catch (e) { if (e.code !== 'ENOENT') throw e; }

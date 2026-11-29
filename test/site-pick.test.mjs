@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rank } from '../site/pick.mjs';
+import { headingFor, rank } from '../site/pick.mjs';
 
 const skills = [
   { name: 'english-writing-anti-ai-tell', summary: 'Checklist that keeps English drafts from reading as AI-written.' },
@@ -17,4 +17,10 @@ test('rank returns nothing for empty or unrelated input', () => {
   assert.deepEqual(rank('', skills), []);
   assert.deepEqual(rank('zzz qqq', skills), []);
   assert.deepEqual(rank('anything', undefined), []);
+});
+
+test('the heading says which request the list answers', () => {
+  assert.equal(headingFor('', []), 'Closest descriptions to the example request');
+  assert.equal(headingFor('pdf', skills.slice(0, 2)), 'Closest descriptions to your request (2)');
+  assert.equal(headingFor('zzz', []), 'No close match');
 });
