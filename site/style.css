@@ -2,24 +2,16 @@
    System fonts only. Text/background pairs are AA (checked by test/site-contrast.test.mjs).
    Animations and transitions live in motion.css only. */
 :root {
-  --bg: #f6f8fb; --surface: #ffffff; --text: #1b2541; --muted: #4d5871; --faint: #7d879b;
-  --line: #d9e0eb; --rule: #e3e8f0; --margin: #b42335; --accent: #1d4ed8; --accent-text: #ffffff;
-  --mark: #fff0a0; --mark-text: #1b2541; --ok: #0f6b4f; --warn: #8a4600; --focus: #b45309; --pencil: #5f6b80;
+  --bg: #121a2b; --surface: #19233a; --text: #e3e8f2; --muted: #a9b3c7; --faint: #8d97ab;
+  --line: #2c3852; --rule: #222c42; --margin: #f29aa1; --accent: #97b6ff; --accent-text: #0b1530;
+  --mark: #4b4316; --mark-text: #f6f0d2; --ok: #66d6aa; --warn: #f0b061; --focus: #f5b14a; --pencil: #9aa5ba;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2.5rem; --s7: 4rem;
   --t-sm: .875rem; --t-base: 1.0625rem; --t-lede: 1.1875rem; --t-lg: 1.25rem; --t-xl: 1.75rem; --t-2xl: clamp(2rem, 5.2vw, 3.25rem);
   --line-h: 1.75rem;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121a2b; --surface: #19233a; --text: #e3e8f2; --muted: #a9b3c7; --faint: #75819a;
-    --line: #2c3852; --rule: #222c42; --margin: #f29aa1; --accent: #97b6ff; --accent-text: #0b1530;
-    --mark: #4b4316; --mark-text: #f6f0d2; --ok: #66d6aa; --warn: #f0b061; --focus: #f5b14a; --pencil: #9aa5ba;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
