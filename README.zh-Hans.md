@@ -1,10 +1,14 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | **简体中文** | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-Claude Code 的技能笔记本：每个技能都标明来源、许可证和状态，Claude 会根据技能的一行描述自己挑出合适的技能，无需输入任何命令。
-这一行描述每次会话都会占用上下文。一条命令即可估算其 token 开销（并列出真实的 `/context` 数值），告诉你该删掉什么；仓库内置 68 个技能，每个都标明来源和许可证。已知问题仅在有记录时列出，目前还没有任何技能带有测试日期。
+**在开始输入之前，先看看你的 Claude Code 配置占用多少上下文。**
+
+CLAUDE.md、技能描述和代理描述在每次会话中都会占用上下文。一条命令即可按 token 估算这部分开销，列出应当先删掉什么，并输出一份安全检查清单。需要 Node 22 或更高版本，无需安装任何东西。这是估算而不是实测：在用于调校的三套配置上，总数与 `/context` 相差在 3% 到 6% 之内，尚未在其他配置上验证过（[方法](docs/audit-method.md#calibration)）。
+
+仓库还内置 68 个技能，每个都标明来源和许可证，另外链接了 8 个。`/adopt` 会先询问，然后只复制你选中的部分。目前还没有任何技能带有测试日期。这是一个人的个人配置，请先阅读，再按自己的需要调整。
+
 `npx github:Bank848/Claude-Abo audit`  ·  [网站](https://bank848.github.io/Claude-Abo/)  ·  [目录](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

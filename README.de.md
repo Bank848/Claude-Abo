@@ -1,10 +1,14 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | **Deutsch** | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-Ein Skill-Notizbuch für Claude Code: Jeder Skill ist mit Quelle, Lizenz und Status aufgeführt, und Claude wählt den passenden Skill anhand seiner einzeiligen Beschreibung selbst aus, ganz ohne Befehl.
-Diese Zeile kostet bei jeder Sitzung auch Kontext. Ein Befehl schätzt die Kosten in Tokens (neben dem echten `/context`-Wert) und listet, was sich kürzen lässt; das Repo enthält 68 Skills, jeder mit Quelle und Lizenz aufgeführt. Bekannte Probleme stehen dort, wo sie erfasst wurden, und noch kein Skill hat ein Testdatum.
+**Sieh, was dein Claude-Code-Setup kostet, bevor du etwas tippst.**
+
+Deine CLAUDE.md sowie die Beschreibungen deiner Skills und Agents belegen in jeder Sitzung Kontext. Ein Befehl schätzt diese Kosten in Tokens, listet auf, was du zuerst kürzen solltest, und gibt eine Sicherheits-Checkliste aus. Er braucht Node 22 oder neuer, installiert werden muss nichts. Die Schätzung ist keine Messung: Bei den drei Setups, mit denen sie abgestimmt wurde, lagen die Summen innerhalb von 3 bis 6 % des `/context`-Werts, mit anderen Setups wurde sie nicht geprüft ([Methode](docs/audit-method.md#calibration)).
+
+Das Repo enthält außerdem 68 Skills, jeder mit Quelle und Lizenz aufgeführt, und verlinkt 8 weitere. `/adopt` fragt zuerst und kopiert dann nur die Teile, die du auswählst. Noch kein Skill hat ein Testdatum. Es ist das Setup einer einzelnen Person, also lies es und passe es an.
+
 `npx github:Bank848/Claude-Abo audit`  ·  [Website](https://bank848.github.io/Claude-Abo/)  ·  [Katalog](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

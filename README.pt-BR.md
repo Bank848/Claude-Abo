@@ -1,10 +1,14 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | **Português (Brasil)** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-Um caderno de skills para o Claude Code: cada skill aparece com origem, licença e status, e o Claude escolhe sozinho a certa pela descrição de uma linha da skill, sem nenhum comando para digitar.
-Essa linha também custa contexto a cada sessão. Um comando estima o custo em tokens (ao lado do valor real de `/context`) e lista o que cortar; o repositório inclui 68 skills, cada uma listada com origem e licença. Os problemas conhecidos aparecem quando foram registrados, e nenhuma skill tem data de teste ainda.
+**Veja quanto a sua configuração do Claude Code custa antes de digitar qualquer coisa.**
+
+Seu CLAUDE.md e as descrições das suas skills e dos seus agentes ocupam contexto em toda sessão. Um comando estima esse custo em tokens, lista o que cortar primeiro e mostra um checklist de segurança. Precisa do Node 22 ou mais recente, sem nada para instalar. A estimativa não é uma medição: os totais ficaram a 3 a 6% do `/context` nas três configurações usadas para ajustá-la, e ela não foi verificada em nenhuma outra ([método](docs/audit-method.md#calibration)).
+
+O repositório também inclui 68 skills, cada uma listada com origem e licença, e tem links para mais 8. O `/adopt` pergunta antes e depois copia só as partes que você escolher. Nenhuma skill tem data de teste ainda. É a configuração de uma única pessoa, então leia e adapte.
+
 `npx github:Bank848/Claude-Abo audit`  ·  [Site](https://bank848.github.io/Claude-Abo/)  ·  [Catálogo](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)

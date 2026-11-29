@@ -1,10 +1,14 @@
 [English](README.md) | **ภาษาไทย** | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:85fc3af269b7 -->
 
 # Claude-Abo
 
-สมุดบันทึก skill สำหรับ Claude Code: ทุก skill มีแหล่งที่มา license และสถานะกำกับ และ Claude เลือก skill ที่ใช่เองจากคำอธิบายหนึ่งบรรทัดของ skill โดยไม่ต้องพิมพ์คำสั่ง
-บรรทัดนั้นกิน context ทุก session เหมือนกัน คำสั่งเดียวประเมินต้นทุนเป็น token (เทียบกับตัวเลขจริงจาก `/context`) และบอกว่าควรตัดอะไร ส่วน repo นี้ bundle ไว้ 68 skills ทุกตัวระบุแหล่งที่มาและ license ส่วนปัญหาที่รู้อยู่แล้วจะแสดงเฉพาะตัวที่มีบันทึกไว้ และยังไม่มี skill ไหนมีวันที่ทดสอบ
+**ดูก่อนพิมพ์ว่า setup Claude Code ของคุณกิน context ไปเท่าไร**
+
+CLAUDE.md, คำอธิบายของ skill และคำอธิบายของ agent กิน context ทุก session คำสั่งเดียวจะประเมินจำนวน token ส่วนนี้ บอกว่าควรตัดอะไรก่อน และแสดง safety checklist ใช้ Node 22 ขึ้นไป ไม่ต้องติดตั้งอะไรเพิ่ม ตัวเลขนี้เป็นค่าประมาณ ไม่ใช่ค่าที่วัดจริง ยอดรวมต่างจาก `/context` 3 ถึง 6% บน 3 setup ที่ใช้ปรับค่า และยังไม่ได้ตรวจกับ setup อื่น ([วิธีวัด](docs/audit-method.md#calibration))
+
+ใน repo ยัง bundle ไว้ 68 skills ทุกตัวระบุแหล่งที่มาและ license และมีลิงก์ไปอีก 8 ตัว `/adopt` จะถามก่อน แล้ว copy เฉพาะส่วนที่คุณเลือก ยังไม่มี skill ไหนมีวันที่ทดสอบ นี่คือ setup ของคนคนเดียว ให้อ่านก่อนแล้วปรับให้เข้ากับตัวเอง
+
 `npx github:Bank848/Claude-Abo audit`  ·  [เว็บไซต์](https://bank848.github.io/Claude-Abo/)  ·  [Catalog](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
