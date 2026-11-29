@@ -69,7 +69,7 @@ test('the accuracy rows come from the calibration numbers', () => {
 test('the hero bar is drawn from the sample numbers', () => {
   const html = heroBar(sample);
   assert.match(html, /<svg[^>]+aria-hidden="true"/);
-  const width = (cls) => Number(new RegExp(`class="${cls}[^"]*" x="[\d.]+" y="8" width="([\d.]+)"`).exec(html)[1]);
+  const width = (cls) => Number(new RegExp(`class="${cls}[^"]*" x="[0-9.]+" y="8" width="([0-9.]+)"`).exec(html)[1]);
   const { claudeMdTokens, skillTokens } = sample.report.totals;
   assert.ok(Math.abs(width('b-mem') / width('b-sk') - claudeMdTokens / skillTokens) < 0.001);
   assert.ok(Math.abs(width('b-cut') / width('b-mem') - sample.report.cuts[0].estTokens / claudeMdTokens) < 0.001);
