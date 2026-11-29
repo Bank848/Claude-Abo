@@ -2,6 +2,7 @@
 // data. Every data string is escaped; sizes and positions are classes or SVG attributes, never
 // inline styles, because the page's security policy blocks them.
 import { escapeHtml as esc } from './html-dom.mjs';
+import { byText } from './gen/order.mjs';
 import { pointerUrl, upstreamUrl } from '../site/catalog.mjs';
 
 const REPO = 'https://github.com/Bank848/Claude-Abo';
@@ -36,7 +37,7 @@ function byCategory(skills) {
   for (const s of skills) groups.set(s.category, [...(groups.get(s.category) ?? []), s]);
   return [...groups].map(([category, list]) => ({
     category,
-    list: list.sort((a, b) => (b.descTokens ?? -1) - (a.descTokens ?? -1) || a.name.localeCompare(b.name)),
+    list: list.sort((a, b) => (b.descTokens ?? -1) - (a.descTokens ?? -1) || byText(a.name, b.name)),
     tokens: list.reduce((n, s) => n + (s.descTokens ?? 0), 0),
   })).sort((a, b) => b.tokens - a.tokens);
 }
