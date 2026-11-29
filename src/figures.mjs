@@ -20,7 +20,7 @@ export function heroBar({ report }) {
   const x = (v) => Number(((v / axis) * W).toFixed(3));
   const rect = (cls, from, tokens) => `<rect class="${cls}" x="${x(from)}" y="8" width="${x(tokens)}" height="30"/>`;
   const tick = (v) => `<line x1="${x(v)}" x2="${x(v)}" y1="45" y2="59"/>`;
-  return `<svg class="bar" viewBox="0 0 ${W} 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
+  return `<svg class="hero-bar" viewBox="0 0 ${W} 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
     + `<rect class="b-track" x="0" y="8" width="${W}" height="30" rx="3"/>`
     + rect('b-mem seg', 0, mem) + rect('b-sk seg s2', mem, sk) + rect('b-cut', mem + sk - cut, cut)
     + `<g class="range"><line x1="${x(low)}" x2="${x(high)}" y1="52" y2="52"/>${tick(low)}${tick(high)}</g></svg>`;
@@ -77,7 +77,7 @@ function card(s) {
     ['Licence', licence(s)],
     ['Tested', s.tested?.date ?? 'no date'],
   ].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v ?? '')}</dd>`).join('');
-  return `<article class="card" id="s-${esc(s.name)}" tabindex="-1" data-name="${esc(s.name)}" data-category="${esc(s.category ?? '')}"><h4>${esc(s.name)}</h4><p class="sum">${esc(s.summary ?? '')}</p><dl>${rows}${from}</dl>`
+  return `<article class="card" id="s-${esc(s.name)}" tabindex="-1" data-name="${esc(s.name)}" data-category="${esc(s.category ?? '')}"><h3>${esc(s.name)}</h3><p class="sum">${esc(s.summary ?? '')}</p><dl>${rows}${from}</dl>`
     + (issues.length ? `<p class="iss-h">Known issues</p><ul>${issues.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : '')
     + `${sourceLink(s)}</article>`;
 }
@@ -86,6 +86,17 @@ export const skillCards = (skills) => skills.map(card).join('\n');
 export function skillList(skills) {
   const rows = byCategory(skills).flatMap((g) => g.list).map((s) => `<tr><th scope="row"><a href="#s-${esc(s.name)}">${esc(s.name)}</a></th><td>${esc(categoryName(s.category))}</td><td class="num">${s.descTokens ?? 'linked'}</td><td>${esc(licence(s))}</td></tr>`);
   return `<table><thead><tr><th scope="col">Skill</th><th scope="col">Group</th><th scope="col" class="num">Tokens</th><th scope="col">Licence</th></tr></thead><tbody>${rows.join('\n')}</tbody></table>`;
+}
+
+// Three real listing lines, as Claude sees them at the start of a session, for the picture of how a
+// skill gets picked. The first is the one the example request in lesson 1 fits.
+const EXAMPLES = ['english-writing-anti-ai-tell', 'skillify', 'unstuck'];
+
+export function pickListing(skills) {
+  const chosen = EXAMPLES.map((n) => skills.find((s) => s.name === n)).filter(Boolean);
+  if (!chosen.length) return '';
+  const rows = chosen.map((s, i) => `<li${i === 0 ? ' class="fit"' : ''}><code>${esc(s.name)}</code> <span>${esc(s.summary ?? '')}</span> <b>~${s.descTokens} tokens</b></li>`);
+  return `<ul class="listing">${rows.join('')}<li><span>and ${skills.length - chosen.length} more</span></li></ul>`;
 }
 
 // ---------- lessons ----------
@@ -117,6 +128,11 @@ export function accuracyRows(rows) {
       + `<span class="acc-t" aria-hidden="true"><i class="acc-d d${Math.min(10, Math.max(0, d))}"></i></span>`
       + `<span class="acc-v">${Math.abs(d)}% ${d < 0 ? 'high' : 'low'}</span></div>`;
   }).join('\n');
+}
+
+export function accuracyRange(rows) {
+  const off = rows.map((r) => Math.abs(offBy(r)));
+  return `${Math.min(...off)} to ${Math.max(...off)}%`;
 }
 
 export function calibrationTable(rows) {

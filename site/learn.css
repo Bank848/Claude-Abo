@@ -1,9 +1,4 @@
-.lessons { padding-left: 1.6rem; max-width: 40rem; }
-.lessons li { padding: var(--s1) 0 var(--s1) var(--s2); margin-bottom: var(--s2); }
-.lessons li::marker { color: var(--margin); font-family: var(--serif); font-weight: 600; }
-.lessons a { font-weight: 600; }
-.lessons span { color: var(--muted); font-size: var(--t-sm); }
-.lessons .lesson-done { color: var(--ok); }
+/* The lesson pages. */
 .crumb { font-size: var(--t-sm); color: var(--muted); margin: var(--s5) 0 0; }
 .lesson { max-width: 42rem; padding-bottom: var(--s6); overflow-wrap: anywhere; }
 .lesson .page-head { padding-top: var(--s3); }

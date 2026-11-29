@@ -5,14 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../src/frontmatter.mjs';
 import { loadManifest } from '../src/manifest.mjs';
 import { estimateTokens } from '../src/tokens.mjs';
-import { legacyTarget } from '../site/legacy-map.mjs';
-import { renderReport, renderSlip } from '../site/audit-view.mjs';
-import { analyze } from '../src/audit-core.mjs';
-import { parsePasted } from '../src/parse-pasted.mjs';
-import { htmlDocument, toHTML } from '../src/html-dom.mjs';
-import { legendFacts, legendLines, renderRows } from '../site/catalog.mjs';
-import { EXAMPLE, pickable, rank, renderPick } from '../site/pick.mjs';
-import { parseCalibration } from './calibration-table.mjs';
+import { escapeHtml, htmlDocument, toHTML } from '../src/html-dom.mjs';
+import {
+  accuracyRange, accuracyRows, calibrationTable, heroBar, lessonTrack, pickListing, skillCards, skillList,
+  skillTiles, terminalAlt, terminalText, waffle,
+} from '../src/figures.mjs';
+import { legendFacts, upstreamUrl } from '../site/catalog.mjs';
 import { markdownToHtml } from '../src/md-html.mjs';
 import { readPartials, renderPage, renderPages, writePage } from './render-pages.mjs';
 
@@ -26,40 +24,79 @@ async function descTokens(root, skill) {
   } catch { return null; }
 }
 
-// Pre-rendered parts of pages, so they are there at first paint and without JavaScript.
-// A slot whose data is missing is simply not offered, and a page that asks for it fails the build.
-async function pageSlots(root, catalog) {
-  const el = (tag, text, attrs = {}) => {
-    const e = htmlDocument.createElement(tag);
-    e.textContent = text;
-    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-    return e;
+async function optionalJson(root, file) {
+  try { return JSON.parse(await readFile(path.join(root, file), 'utf8')); }
+  catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+}
+
+// The numbers the page states, and the pictures made from them, so both are there at first paint and
+// without JavaScript. A value or slot whose data file is missing is simply not offered, and a page
+// that asks for it fails the build.
+function pageData({ skills, lessons, sample, capture, calibration }) {
+  const facts = legendFacts(skills);
+  const spdx = (id) => skills.filter((s) => s.license?.spdx === id).length;
+  const mit = spdx('MIT');
+  const apache = spdx('Apache-2.0');
+  const unclear = spdx('NOASSERTION');
+  const otherLicences = skills.length - mit - apache - unclear;
+  const issueSkills = skills.filter((s) => s.knownIssues?.length);
+  const n = (v) => v.toLocaleString('en-US');
+
+  const vars = {
+    tested: facts.tested,
+    issues: facts.issues,
+    testedLine: facts.tested === 0 ? `No skill has a test date yet (0 of ${facts.total}).` : `${facts.tested} of ${facts.total} skills have a test date.`,
+    licenceLine: `${mit} MIT, ${apache} Apache-2.0, ${unclear} unclear${otherLicences ? `, ${otherLicences} other` : ''}`,
+    nonMit: skills.length - mit,
+    totalMinutes: lessons.reduce((sum, l) => sum + (l.minutes ?? 0), 0),
+    firstLesson: lessons[0]?.id ?? '',
   };
-  const categories = [...new Set(catalog.skills.map((s) => s.category).filter(Boolean))].sort();
+  const link = (s) => `<a href="#s-${escapeHtml(s.name)}">${escapeHtml(s.name)}</a>`;
   const slots = {
-    legend: () => toHTML(...legendLines(legendFacts(catalog.skills)).map((line) => el('p', line))),
-    'category-options': () => toHTML(...categories.map((c) => el('option', c, { value: c }))),
-    'catalog-rows': () => toHTML(...renderRows(htmlDocument, catalog.skills)),
-    'pick-list': () => toHTML(...renderPick(htmlDocument, rank(EXAMPLE, pickable(catalog.skills)))),
+    'skill-map': () => skillTiles(skills),
+    'skill-cards': () => skillCards(skills),
+    'skill-list': () => skillList(skills),
+    'pick-listing': () => pickListing(skills),
+    'lesson-track': () => lessonTrack(lessons),
+    'waffle-source': () => waffle([[facts.bundled, ''], [facts.pointers, 'p']]),
+    'waffle-licence': () => waffle([[mit, ''], [apache, 'a'], [unclear + otherLicences, 'u']]),
+    'waffle-tested': () => waffle([[facts.tested, ''], [facts.total - facts.tested, 'e']]),
+    'non-mit-list': () => `<ul>${skills.filter((s) => s.license?.spdx !== 'MIT').map((s) => {
+      const url = upstreamUrl(s);
+      const name = s.license?.spdx === 'NOASSERTION' ? 'unclear' : s.license?.spdx ?? 'unclear';
+      return `<li>${link(s)}: ${escapeHtml(name)}${s.pointer?.note ? `. ${escapeHtml(s.pointer.note)}` : ''}${url ? ` (<a href="${escapeHtml(url)}" rel="noopener noreferrer">upstream</a>)` : ''}</li>`;
+    }).join('\n')}</ul>`,
+    'issue-list': () => `<ul>${issueSkills.map((s) => `<li>${link(s)}: ${escapeHtml(s.knownIssues.join('; '))}</li>`).join('\n')}</ul>`,
   };
-  let text = null;
-  try { text = await readFile(path.join(root, 'site/data/sample-export.json'), 'utf8'); }
-  catch (e) { if (e.code !== 'ENOENT') throw e; }
-  if (text !== null) {
-    const parsed = parsePasted(text, catalog);
-    if (parsed.error) throw new Error(`site/data/sample-export.json: ${parsed.error}`);
-    const report = analyze(parsed.inventory, catalog, { partial: parsed.partial });
-    slots['sample-report'] = () => toHTML(renderReport(htmlDocument, report, parsed, { sample: true }));
-    slots['sample-slip'] = () => toHTML(renderSlip(htmlDocument, report));
+
+  if (sample) {
+    const { totals, estimate, cuts } = sample.report;
+    Object.assign(vars, {
+      sampleTotal: n(totals.fixedTokens),
+      sampleLow: n(estimate.low),
+      sampleHigh: n(estimate.high),
+      sampleMemory: n(totals.claudeMdTokens),
+      sampleSkillCount: totals.skills,
+      sampleSkillTokens: n(totals.skillTokens),
+      cutName: escapeHtml(cuts[0].name),
+      cutTokens: n(cuts[0].estTokens),
+    });
+    slots['hero-bar'] = () => heroBar(sample);
+    slots['terminal-text'] = () => terminalText(sample.output);
   }
-  let method = null;
-  try { method = await readFile(path.join(root, 'docs/audit-method.md'), 'utf8'); }
-  catch (e) { if (e.code !== 'ENOENT') throw e; }
-  if (method !== null) {
-    const c = parseCalibration(method);
-    slots.calibration = () => calibrationHtml(c);
+  if (sample && capture) {
+    slots['terminal-shot'] = ({ root }) => `<img src="${root}media/audit-run.png" width="${Number(capture.width)}" height="${Number(capture.height)}" loading="lazy" decoding="async" alt="${escapeHtml(terminalAlt(sample))}">`;
   }
-  return slots;
+  if (calibration) {
+    Object.assign(vars, {
+      calibDate: escapeHtml(calibration.date),
+      calibVersion: escapeHtml(calibration.version),
+      accuracyRange: accuracyRange(calibration.rows),
+    });
+    slots.accuracy = () => accuracyRows(calibration.rows);
+    slots['calibration-table'] = () => calibrationTable(calibration.rows);
+  }
+  return { vars, slots };
 }
 
 const text = (tag, content, attrs = {}) => {
@@ -74,21 +111,6 @@ const tag = (name, attrs, ...children) => {
   return e;
 };
 
-function calibrationHtml({ date, version, rows }) {
-  const num = { class: 'num' };
-  const head = ['Setup', 'Estimate', '/context', 'Diff.'].map((h, i) => text('th', h, { scope: 'col', ...(i ? num : {}) }));
-  const body = rows.map((r) => tag('tr', {}, text('td', r.setup), ...[r.estimate, r.context, r.diff].map((v) => text('td', v, num))));
-  return toHTML(
-    tag('p', {}, `The constants were fitted on ${rows.length} setups and compared with `, text('code', '/context'), ` (Claude Code ${version}, ${date}):`),
-    tag('div', { class: 'table-wrap calib' }, tag('table', {}, tag('thead', {}, tag('tr', {}, ...head)), tag('tbody', {}, ...body))),
-  );
-}
-
-function lessonListHtml(lessons) {
-  return toHTML(tag('ol', { class: 'lessons', start: '0' }, ...lessons.map((l) => tag('li', { 'data-lesson': l.id },
-    text('a', l.title, { href: `learn/${l.id}.html` }), ' ', text('span', l.minutes ? `${l.minutes} min` : '')))));
-}
-
 function lessonBody(lessons, i, { text: md, uses }) {
   const l = lessons[i];
   const meta = [l.minutes ? `${l.minutes} minutes.` : ''];
@@ -100,11 +122,11 @@ function lessonBody(lessons, i, { text: md, uses }) {
     });
     meta.push('.');
   }
-  const pager = [text('a', 'All lessons', { href: '../learn.html' })];
+  const pager = [text('a', 'All lessons', { href: '../index.html#learn' })];
   if (i > 0) pager.unshift(text('a', `Previous: ${lessons[i - 1].title}`, { href: `${lessons[i - 1].id}.html` }));
   if (i < lessons.length - 1) pager.push(text('a', `Next: ${lessons[i + 1].title}`, { href: `${lessons[i + 1].id}.html` }));
   return [
-    toHTML(tag('p', { class: 'crumb' }, text('a', 'Learn', { href: '../learn.html' }), ` / Lesson ${l.order}`)),
+    toHTML(tag('p', { class: 'crumb' }, text('a', 'Learn', { href: '../index.html#learn' }), ` / Lesson ${i + 1} of ${lessons.length}`)),
     '<article class="lesson" aria-labelledby="lesson-h">',
     toHTML(tag('header', { class: 'page-head' }, text('h1', l.title, { id: 'lesson-h' }), tag('p', {}, ...meta))),
     toHTML(tag('p', { class: 'run' }, 'Run it in Claude Code: ', text('code', `/learn ${l.id}`))),
@@ -124,7 +146,7 @@ async function renderLessons({ root, out, vars, lessons, lessonText }) {
   catch (e) { if (e.code === 'ENOENT') return; throw e; }
   for (const [i, l] of lessons.entries()) {
     const outRel = `learn/${l.id}.html`;
-    const meta = { title: `${l.title} | Claude-Abo`, description: `Lesson ${l.order} of the Claude-Abo lessons: ${l.title}.`, nav: 'learn', css: 'learn.css', js: 'learn.mjs' };
+    const meta = { title: `${l.title} | Claude-Abo`, description: `Lesson ${i + 1} of the Claude-Abo lessons: ${l.title}.`, nav: 'learn', css: 'learn.css', js: 'learn.mjs' };
     // The body goes in as a slot, so nothing in a lesson is read as a placeholder.
     const html = renderPage({ partials, outRel, meta, content: '<!-- slot:lesson -->\n', vars, slots: { lesson: () => lessonBody(lessons, i, lessonText.get(l.id)) } });
     await writePage(out, outRel, html);
@@ -166,11 +188,6 @@ export async function buildSite({ root, out }) {
   lessons.sort((a, b) => a.order - b.order);
   await writeFile(path.join(out, 'data/lessons.json'), `${JSON.stringify(lessons)}\n`);
 
-  // A classic script, so Home can redirect old #anchors before first paint.
-  const ids = JSON.stringify(lessons.map((l) => l.id));
-  await writeFile(path.join(out, 'legacy-hash.js'), `(function(){var t=(${legacyTarget})(location.hash,${ids});if(t)location.replace(t)})();
-`);
-
   const pointers = skills.filter((s) => s.status === 'pointer').length;
   const minutes = lessons.map((l) => l.minutes).filter(Boolean);
   const vars = {
@@ -183,15 +200,15 @@ export async function buildSite({ root, out }) {
     minMinutes: minutes.length ? Math.min(...minutes) : 0,
     maxMinutes: minutes.length ? Math.max(...minutes) : 0,
   };
-  // The demo recording lives with the README assets; pages link to it, nothing plays it.
-  try {
-    await mkdir(path.join(out, 'media'), { recursive: true });
-    await cp(path.join(root, 'assets/audit-demo.gif'), path.join(out, 'media/audit-demo.gif'));
-  } catch (e) { if (e.code !== 'ENOENT') throw e; }
-
-  const slots = await pageSlots(root, { skills });
-  slots['lesson-list'] = () => lessonListHtml(lessons);
-  await renderPages({ root, out, vars, slots });
+  const data = pageData({
+    skills,
+    lessons,
+    sample: await optionalJson(root, 'site/data/sample.json'),
+    capture: await optionalJson(root, 'site/data/capture.json'),
+    calibration: await optionalJson(root, 'site/data/calibration.json'),
+  });
+  Object.assign(vars, data.vars);
+  await renderPages({ root, out, vars, slots: data.slots });
   await renderLessons({ root, out, vars, lessons, lessonText });
 }
 

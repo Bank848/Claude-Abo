@@ -158,7 +158,7 @@ test('About: waffles and accuracy rows from the data, the long parts behind four
   assert.equal(count(waffles[0], /<i class="p">/g), 8);
   assert.equal(count(waffles[2], /<i class="e">/g), 76);
   for (const line of ['68 bundled here, 8 linked upstream', '69 MIT, 3 Apache-2.0, 4 unclear']) assert.ok(words(about).includes(line), line);
-  assert.deepEqual([...about.matchAll(/>(\d+% low)</g)].map((m) => m[1]), ['3% low', '6% low', '3% low']);
+  assert.deepEqual([...about.matchAll(/class="acc-v">(\d+% low)</g)].map((m) => m[1]), ['3% low', '6% low', '3% low']);
   for (const r of calib.rows) for (const v of [r.estimate, r.context]) assert.ok(about.includes(v.toLocaleString('en-US')), String(v));
   assert.ok(about.includes(calib.date) && about.includes(calib.version) && about.includes('3 to 6%'));
   assert.equal(count(about, /<details/g), 4);

@@ -35,7 +35,7 @@ export async function readPartials(root) {
   return parts;
 }
 
-// outRel is the published path, e.g. 'audit.html' or 'learn/01-memory.html'.
+// outRel is the published path, e.g. 'index.html' or 'learn/01-memory.html'.
 export function renderPage({ partials, outRel, meta, content, vars, slots }) {
   for (const [k, v] of Object.entries(meta)) {
     if (/\.\.[\\/]/.test(String(v))) throw new Error(`front matter ${k} must not contain a ../ path`);
@@ -47,6 +47,8 @@ export function renderPage({ partials, outRel, meta, content, vars, slots }) {
   const all = {
     ...vars,
     root: rootPrefix,
+    // Section links are bare #anchors on the main page and carry its address everywhere else.
+    home: outRel === 'index.html' ? '' : `${rootPrefix}index.html`,
     title: text(meta.title),
     description: text(meta.description),
     canonical: SITE_URL + (outRel === 'index.html' ? '' : outRel),

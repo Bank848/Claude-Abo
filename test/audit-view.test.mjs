@@ -24,8 +24,8 @@ test('a report has 4 parts, 5 checks and exactly one highlighted first cut', () 
   assert.ok(!/ style=| on\w+=/.test(html));
 });
 test('a /context total adds a comparison line', () => {
-  const html = render(sample, { contextTokens: 3000 });
-  assert.match(html, /Your \/context total: 3,000 tokens \(the estimate is \+\d+% off\)/);
+  const html = render(sample, { contextTokens: 200 });
+  assert.match(html, /Your \/context total: 200 tokens \(the estimate is \+\d+% off\)/);
 });
 test('pasted names are escaped, and a plain list shows one part and says what it cannot see', () => {
   const evil = JSON.stringify({ skills: [{ name: '<img src=x onerror=alert(1)>', origin: 'user', descChars: 400, descTokens: 100 }] });

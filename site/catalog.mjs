@@ -1,27 +1,9 @@
-// The skill table. The build renders the rows with renderRows, so the page has all of them at first
-// paint and without JavaScript; in the browser this file adds the filters and the row details.
-// Every manifest string reaches the DOM through textContent only.
+// The skill map. The build puts every square, detail card and list row in the page, so without
+// JavaScript a square is a plain link to its card. In the browser this file adds the search and
+// opens cards in place. Everything it reads is already in the page, and it writes text only
+// through textContent.
 
 const REPO = /^[\w.-]+\/[\w.-]+$/;
-
-export function filterSkills(skills, { q = '', category = '', status = '', license = '', bundled = false } = {}) {
-  const needle = q.trim().toLowerCase();
-  return skills.filter((s) => {
-    if (needle && !`${s.name} ${s.summary ?? ''}`.toLowerCase().includes(needle)) return false;
-    if (category && s.category !== category) return false;
-    if (status && s.status !== status) return false;
-    if (license && s.license?.spdx !== license) return false;
-    if (bundled && s.status === 'pointer') return false;
-    return true;
-  });
-}
-
-export function sortSkills(skills, key = 'name') {
-  const out = [...skills];
-  if (key === 'descTokens') out.sort((a, b) => (b.descTokens ?? -1) - (a.descTokens ?? -1) || a.name.localeCompare(b.name));
-  else out.sort((a, b) => a.name.localeCompare(b.name));
-  return out;
-}
 
 // Links are built only from a validated owner/repo; a pointer URL must sit under that repo.
 export function upstreamUrl(s) {
@@ -39,147 +21,105 @@ export function legendFacts(skills) {
   return {
     total: skills.length,
     tested: count((s) => s.tested?.date),
-    experimental: count((s) => s.status === 'experimental'),
     issues: count((s) => s.knownIssues?.length),
     bundled: skills.length - pointers,
     pointers,
   };
 }
-export function legendLines(f) {
-  const tested = f.tested === 0 ? `no skill has a test date yet (0 of ${f.total}).` : `${f.tested} of ${f.total} skills have a test date.`;
-  return [
-    `Read this once: ${tested} ${f.experimental} are marked experimental, so the table only labels the other ${f.total - f.experimental}.`,
-    `${f.issues} skills have known issues. Open a row to read them before you copy the skill.`,
-  ];
-}
 
-// "experimental" is the normal case and gets no label; the legend says so.
-export function noteLabels(s) {
-  const notes = [];
-  if (s.status === 'pointer') notes.push({ kind: 'link', text: 'link only', cls: 'label' });
-  else if (s.status && s.status !== 'experimental') notes.push({ kind: 'status', text: s.status, cls: 'label ws' });
-  const n = s.knownIssues?.length ?? 0;
-  if (n) notes.push({ kind: 'issue', text: `${n} known issue${n > 1 ? 's' : ''}`, cls: 'issue' });
-  return notes;
-}
+// The search scores word overlap against each skill's name and one-line summary.
+// It is NOT how Claude chooses a skill.
+const STOP = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'make', 'want', 'done', 'what', 'you', 'your', 'how', 'are', 'has', 'not', 'but', 'can', 'get', 'out', 'please']);
+const words = (s) => String(s ?? '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !STOP.has(w));
 
-function maker(doc) {
-  return (tag, text, cls) => {
-    const e = doc.createElement(tag);
-    if (text != null) e.textContent = text;
-    if (cls) e.className = cls;
-    return e;
-  };
-}
-function link(el, href, text, cls) {
-  const a = el('a', text, cls);
-  a.href = href;
-  a.rel = 'noopener noreferrer';
-  return a;
-}
-
-export function renderRows(doc, skills) {
-  const el = maker(doc);
-  return sortSkills(skills).map((s) => {
-    const row = el('tr');
-    row.setAttribute('data-name', s.name);
-    const name = el('td');
-    name.append(el('span', s.name, 'cat-name'));
-    const notes = el('td');
-    noteLabels(s).forEach((n, i) => {
-      if (i) notes.append(doc.createTextNode(' '));
-      const url = n.kind === 'link' ? pointerUrl(s) ?? upstreamUrl(s) : null;
-      notes.append(url ? link(el, url, n.text, n.cls) : el('span', n.text, n.cls));
-    });
-    row.append(name, el('td', s.summary ?? '', 'c-sum'), el('td', s.category ?? '', 'c-cat'), el('td', s.license?.spdx ?? 'unknown', 'c-lic'),
-      notes, el('td', s.descTokens == null ? 'n/a' : `~${s.descTokens}`, 'num'));
-    return row;
+// Every match, best first; ties keep the order given.
+export function scoreSkills(query, skills) {
+  const q = [...new Set(words(query))];
+  if (!q.length) return [];
+  const scored = [];
+  (skills ?? []).forEach((s, i) => {
+    const toks = words(`${s.name} ${s.summary ?? ''}`);
+    const score = q.filter((w) => toks.some((t) => t === w || (w.length >= 4 && t.startsWith(w)))).length;
+    if (score > 0) scored.push({ s, score, i });
   });
+  scored.sort((a, b) => b.score - a.score || a.i - b.i);
+  return scored.map((x) => x.s);
 }
 
-export function renderDetail(doc, s) {
-  const el = maker(doc);
-  const box = el('div', null, 'detail');
-  const dl = el('dl');
-  const add = (k, ...v) => {
-    const dd = el('dd');
-    dd.append(...v.map((x) => (typeof x === 'string' ? doc.createTextNode(x) : x)));
-    dl.append(el('dt', k), dd);
-  };
-  add('Summary', s.summary ?? '');
-  add('Category', s.category ?? '');
-  add('Licence', s.license?.spdx ?? 'unknown');
-  add('Origin', s.origin ?? 'unknown');
-  add('Tested', s.tested?.date ?? 'not yet');
-  const up = upstreamUrl(s);
-  if (up) add('Upstream', link(el, up, s.upstream), s.source?.commit ? ` at ${String(s.source.commit).slice(0, 12)}` : '');
-  add('Known issues', s.knownIssues?.length ? s.knownIssues.join('; ') : 'none recorded');
-  add('Security scan', s.security?.scanned ? `${s.security.scanner}, ${s.security.scanned}, ${s.security.errors} error(s)${s.security.reviewed ? ', reviewed by hand' : ', not reviewed by hand'}` : 'not scanned (not bundled)');
-  add('Licence checked', s.license?.checked ?? 'unknown');
-  if (s.status === 'pointer') {
-    add('Not bundled', 'Install from upstream: ', el('code', s.pointer?.install ?? 'see the upstream repo'));
-    const url = pointerUrl(s);
-    if (url) add('Upstream folder', link(el, url, 'Upstream skill folder'));
-    if (s.pointer?.note) add('Note', s.pointer.note);
-  }
-  box.append(dl);
-  return box;
-}
+function mount(doc) {
+  const section = doc.getElementById('catalog');
+  const map = doc.getElementById('map');
+  const panel = doc.getElementById('panel');
+  const finder = doc.getElementById('finder');
+  const input = doc.getElementById('q');
+  const live = doc.getElementById('q-live');
+  const picks = doc.getElementById('picks');
+  const tiles = new Map([...map.querySelectorAll('.tile')].map((t) => [t.dataset.name, t]));
+  const cards = new Map([...panel.querySelectorAll('.card')].map((c) => [c.dataset.name, c]));
+  const skills = [...cards.values()].map((c) => ({ name: c.dataset.name, summary: c.querySelector('.sum').textContent }));
+  const wide = window.matchMedia('(min-width: 52.01rem)');
+  let current = null;
 
-async function mount(doc) {
-  const body = doc.getElementById('cat-body');
-  const res = await fetch('data/catalog.json');
-  if (!res.ok) return;
-  const { skills = [] } = await res.json();
-  const q = doc.getElementById('cat-q');
-  const category = doc.getElementById('cat-c');
-  const count = doc.getElementById('cat-count');
-  const heads = [...body.closest('table').querySelectorAll('thead th')];
-  const rows = new Map([...body.rows].map((r) => [r.getAttribute('data-name'), r]));
-  const open = new Map(); // name -> { row, button }
-  // Narrow screens hide columns, so the detail cell spans only the ones that are visible.
-  const span = () => heads.filter((th) => getComputedStyle(th).display !== 'none').length;
+  panel.classList.add('js');
+  finder.hidden = false;
 
-  function close(name) {
-    const o = open.get(name);
-    if (!o) return;
-    o.row.remove();
-    o.button.setAttribute('aria-expanded', 'false');
-    open.delete(name);
-  }
-  for (const s of skills) {
-    const row = rows.get(s.name);
-    if (!row) continue;
-    const button = doc.createElement('button');
-    button.type = 'button';
-    button.className = 'cat-toggle';
-    button.textContent = s.name;
-    button.setAttribute('aria-expanded', 'false');
-    row.cells[0].replaceChildren(button);
-    button.addEventListener('click', () => {
-      if (open.has(s.name)) { close(s.name); return; }
-      const extra = doc.createElement('tr');
-      const cell = extra.insertCell();
-      cell.colSpan = span();
-      cell.append(renderDetail(doc, s));
-      row.after(extra);
-      button.setAttribute('aria-expanded', 'true');
-      open.set(s.name, { row: extra, button });
-    });
-  }
-  window.addEventListener('resize', () => { for (const o of open.values()) o.row.cells[0].colSpan = span(); });
-
-  function render() {
-    const hits = new Set(filterSkills(skills, { q: q.value, category: category.value }).map((s) => s.name));
-    for (const [name, row] of rows) {
-      row.hidden = !hits.has(name);
-      if (row.hidden) close(name);
+  function select(name, focus) {
+    const card = cards.get(name);
+    if (!card) return;
+    if (current) {
+      cards.get(current).classList.remove('show');
+      tiles.get(current)?.classList.remove('sel');
+      tiles.get(current)?.removeAttribute('aria-current');
     }
-    count.textContent = `Showing ${hits.size} of ${rows.size} skills${hits.size ? '' : '. Try another word or category.'}`;
+    current = name;
+    card.classList.add('show');
+    tiles.get(name)?.classList.add('sel');
+    tiles.get(name)?.setAttribute('aria-current', 'true');
+    // Beside the map the card is already in view; under it, focusing scrolls down to the card.
+    if (focus) card.focus({ preventScroll: wide.matches });
   }
-  q.addEventListener('input', render);
-  category.addEventListener('input', render);
-  if (q.value || category.value) render(); // the browser may restore values on Back
+
+  section.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#s-"]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const name = link.getAttribute('href').slice(3);
+    history.replaceState(null, '', `#s-${name}`);
+    select(name, true);
+  });
+  // Escape in a card goes back to its square.
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && current) tiles.get(current)?.focus();
+  });
+  const fromHash = () => { if (location.hash.startsWith('#s-')) select(location.hash.slice(3), false); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  function search() {
+    const query = input.value.trim();
+    const hits = scoreSkills(query, skills);
+    const names = new Set(hits.map((s) => s.name));
+    map.classList.toggle('q', hits.length > 0);
+    for (const [name, tile] of tiles) tile.classList.toggle('hit', names.has(name));
+    picks.replaceChildren(...hits.slice(0, 5).map((s) => {
+      const li = doc.createElement('li');
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.textContent = s.name;
+      button.addEventListener('click', () => select(s.name, true));
+      li.append(button);
+      return li;
+    }));
+    if (!query) live.textContent = '';
+    else if (!hits.length) live.textContent = 'No match. Try other words.';
+    else live.textContent = `${hits.length} ${hits.length === 1 ? 'skill matches' : 'skills match'}.`;
+  }
+  let timer = null;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(search, 120);
+  });
+  if (input.value) search(); // the browser may restore the value on Back
 }
 
-if (typeof document !== 'undefined' && document.getElementById('cat-body')) mount(document);
+if (typeof document !== 'undefined' && document.getElementById('map')) mount(document);

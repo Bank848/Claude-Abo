@@ -5,6 +5,7 @@
   --bg: #121a2b; --surface: #19233a; --text: #e3e8f2; --muted: #a9b3c7; --faint: #8d97ab;
   --line: #2c3852; --rule: #222c42; --margin: #f29aa1; --accent: #97b6ff; --accent-text: #0b1530;
   --mark: #4b4316; --mark-text: #f6f0d2; --ok: #66d6aa; --warn: #f0b061; --focus: #f5b14a; --pencil: #9aa5ba;
+  --tile: #3a5592; --tile-b: #97b6ff; --term: #1d1d29;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -14,7 +15,9 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+/* The header wraps onto two lines on a phone, so anchors need more room there. */
+@media (max-width: 30rem) { html { scroll-padding-top: 7.5rem; } }
 body { margin: 0; background: var(--bg); color: var(--text); font: var(--t-base)/1.65 var(--font); }
 a { color: var(--accent); text-underline-offset: .18em; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -29,7 +32,7 @@ code, pre { font-family: var(--mono); font-size: .9em; }
 .skip:focus { top: var(--s2); }
 
 /* Header */
-.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: var(--surface); }
 .top-in { max-width: 76rem; margin: 0 auto; padding: var(--s3) var(--s4); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: center; justify-content: space-between; }
 .brand { font: 600 var(--t-lg)/1.2 var(--serif); color: var(--text); text-decoration: none; }
 .top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
@@ -80,14 +83,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .fine { font-size: var(--t-sm); color: var(--muted); margin-top: var(--s4); }
 .fine code, .sub code { overflow-wrap: anywhere; }
 
-/* A ruled list of links with one line each (Home and 404) */
+/* A ruled list of links with one line each (404) */
 .go { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
 .go li { border-bottom: 1px solid var(--rule); padding: var(--s4) 0; display: grid; gap: var(--s1); }
 .go li:first-child { border-top: 1px solid var(--rule); }
 .go a { font: 600 var(--t-lg)/1.3 var(--serif); justify-self: start; }
 .go span { color: var(--muted); }
 .lost { padding: var(--s7) 0; }
-.calib { max-width: 46rem; margin-bottom: var(--s4); }
 
 /* Controls that only work with JavaScript are not shown without it. */
 @media (scripting: none) { .needs-js { display: none !important; } }

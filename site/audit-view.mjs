@@ -1,5 +1,5 @@
-// The audit report as elements. The page passes `document`; the build passes the HTML serialiser from
-// src/html-dom.mjs, so the pre-rendered sample and a live report cannot drift apart.
+// The audit report as elements. The page passes `document`; tests pass the HTML serialiser from
+// src/html-dom.mjs.
 // Text only reaches elements through textContent, and nothing sets a style attribute (CSP).
 
 const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -35,11 +35,10 @@ function parts(report, parsed) {
   return [['CLAUDE.md and memory', t.claudeMdTokens], skills, ['Agents', t.agentTokens], [t.mcpServers ? `MCP servers (${t.mcpServers})` : 'MCP servers', null]];
 }
 
-export function renderReport(doc, report, parsed, { sample = false } = {}) {
+export function renderReport(doc, report, parsed) {
   const el = maker(doc);
   const box = el('div', null, 'report');
   const { estimate: est } = report;
-  if (sample) box.append(el('p', 'Sample data: a synthetic setup made by assets/demo/make-demo-home.mjs', 'result-tag'));
   box.append(el('p', `~${fmt(est.mid)} tokens per session`, 'result-head'));
   box.append(el('p', `Likely range ${fmt(est.low)} to ${fmt(est.high)}. This is an estimate, not a measurement.`, 'result-sub'));
   if (est.contextTokens != null) {
@@ -91,26 +90,4 @@ export function renderReport(doc, report, parsed, { sample = false } = {}) {
   if (parsed.partial) box.append(el('p', 'A plain name list cannot show hooks or CLAUDE.md, so those checks were skipped. Run the audit command and paste its --export file for the full result.', 'fine'));
   for (const n of [...parsed.notices, ...report.notes]) box.append(el('p', n, 'fine'));
   return box;
-}
-
-// The torn slip on Home: the three facts of the sample report.
-export function renderSlip(doc, report) {
-  const el = maker(doc);
-  const { estimate: est, cuts, checks } = report;
-  const count = (status) => checks.filter((c) => c.status === status).length;
-  const figure = el('figure', null, 'slip');
-  figure.setAttribute('aria-labelledby', 'slip-cap');
-  const tag = el('p', 'Sample report, synthetic setup', 'slip-tag');
-  tag.setAttribute('id', 'slip-cap');
-  const list = el('ul');
-  const first = el('li');
-  first.append(doc.createTextNode('Cut first: '), el('span', `${cuts[0].name}, ~${fmt(cuts[0].estTokens)}`, 'hl'));
-  const verdicts = el('li');
-  const failed = count('fail');
-  const warned = count('warn');
-  verdicts.append(el('span', `${failed} check${failed === 1 ? '' : 's'} failed`, 'st-fail'), doc.createTextNode(', '),
-    el('span', `${warned} warning${warned === 1 ? '' : 's'}`, 'st-warn'), doc.createTextNode(`, ${count('pass')} passed`));
-  list.append(first, verdicts);
-  figure.append(tag, el('p', `~${fmt(est.mid)} tokens`, 'slip-big'), el('p', `per session, likely ${fmt(est.low)} to ${fmt(est.high)}`), list);
-  return figure;
 }

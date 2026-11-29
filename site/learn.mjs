@@ -35,12 +35,13 @@ function mount(doc) {
       label(state);
     });
   }
-  for (const li of doc.querySelectorAll('.lessons li[data-lesson]')) {
-    if (!done.has(li.getAttribute('data-lesson'))) continue;
+  // The lesson track on the main page.
+  for (const stop of doc.querySelectorAll('.stop[data-lesson]')) {
+    if (!done.has(stop.getAttribute('data-lesson'))) continue;
     const mark = doc.createElement('span');
     mark.className = 'lesson-done';
-    mark.textContent = ' done';
-    li.append(mark);
+    mark.textContent = ', done';
+    stop.querySelector('.mn').append(mark);
   }
 }
 
