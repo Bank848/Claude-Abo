@@ -4,7 +4,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import os from 'node:os';
-import { genSample, outputHash } from '../scripts/gen-sample.mjs';
+import { genSample, genSampleExport, outputHash } from '../scripts/gen-sample.mjs';
+import { analyze } from '../src/audit-core.mjs';
+import { loadManifest } from '../src/manifest.mjs';
+import { parsePasted } from '../src/parse-pasted.mjs';
 
 const text = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const committed = text('site/data/sample.json');
@@ -43,4 +46,29 @@ test('the terminal picture was recorded from this output and carries no metadata
   const chunks = new Set();
   for (let at = 8; at < png.length; at += 12 + png.readUInt32BE(at)) chunks.add(png.toString('latin1', at + 4, at + 8));
   for (const c of chunks) assert.ok(['IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND', 'pHYs'].includes(c), `PNG chunk ${c}`);
+});
+
+test('the sample the page analyses is exactly what audit --export writes for the synthetic setup', async () => {
+  assert.equal(text('site/data/sample-export.json'), await genSampleExport());
+});
+test('analysed the way a paste is, it gives the numbers on the hero slip and in the capture', async () => {
+  const exported = text('site/data/sample-export.json');
+  const catalog = await loadManifest(new URL('../catalog/skills.json', import.meta.url));
+  const parsed = parsePasted(exported, catalog);
+  assert.equal(parsed.error, null);
+  assert.equal(parsed.partial, false);
+  const report = analyze(parsed.inventory, catalog, { partial: parsed.partial });
+  assert.deepEqual(report.totals, sample.report.totals);
+  assert.deepEqual(report.estimate, sample.report.estimate);
+  assert.deepEqual(report.checks, sample.report.checks);
+  assert.deepEqual(report.cuts.map((c) => c.estTokens), sample.report.cuts.map((c) => c.estTokens));
+  // Only the names differ: an export renames what is not in the public catalog.
+  for (const c of report.cuts) assert.match(c.name, /^skill-\d+$/);
+});
+test('the sample export holds no path, user name or real skill name', () => {
+  const exported = text('site/data/sample-export.json');
+  for (const bad of [os.homedir(), os.userInfo().username, os.tmpdir(), '/Users/', '/home/', 'AppData', '.mjs']) {
+    assert.ok(!exported.toLowerCase().includes(bad.toLowerCase()), `contains ${bad}`);
+  }
+  for (const s of JSON.parse(exported).skills) assert.match(s.name, /^skill-\d+$/);
 });

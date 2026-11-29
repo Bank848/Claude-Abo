@@ -110,12 +110,38 @@ test('narrow screens get the three callouts as text, kept in step with the sampl
   assert.match(narrow, /\.shot-narrow \{ display: block; \}/);
 });
 
-test('the paste form sits behind a disclosure, with labels, and no sample button', () => {
+test('the paste form sits behind a disclosure, with labels, across the whole section', () => {
   const box = between(home, '<summary>Paste your own export instead</summary>', '</details>');
   for (const id of ['paste', 'ctx']) assert.ok(box.indexOf(`<label for="${id}"`) < box.indexOf(`id="${id}"`), id);
   assert.match(box, /id="analyze"/);
   assert.match(box, /id="report"/);
-  assert.ok(!home.includes('use-sample'));
+  // A child of the two-column block itself, so opened it can use the full width.
+  assert.match(home, /<\/ol>\s*<\/div>\s*<details class="paste">/);
+  assert.match(src('site/page.css'), /\.paste \{[^}]*grid-column: 1 \/ -1/);
+});
+
+test('try with sample data: a primary button beside the command and a second one by the form', () => {
+  const buttons = [...home.matchAll(/<button [^>]*data-sample[^>]*>([^<]+)<\/button>/g)];
+  assert.deepEqual(buttons.map((b) => b[1]), ['Try with sample data', 'Try with sample data']);
+  const hero = between(home, 'id="hero"', '</section>');
+  assert.ok(hero.indexOf('class="cmd-box"') < hero.indexOf('data-sample'));
+  assert.ok(hero.indexOf('data-sample') < hero.indexOf('<figure class="slip"'));
+  assert.match(/<button [^>]*data-sample[^>]*>/.exec(hero)[0], /class="btn primary needs-js[^"]*" type="button"/);
+  const form = between(home, '<details class="paste">', '</details>');
+  assert.match(/<button [^>]*data-sample[^>]*>/.exec(form)[0], /class="btn quiet" type="button"/);
+  // Without JavaScript neither is shown: the hero one by itself, the other with its row.
+  assert.match(form, /<p class="actions needs-js">[\s\S]*data-sample/);
+});
+
+test('the report can take focus and carries the note that explains the renamed names', () => {
+  const box = /<div class="result" id="report"[^>]*>/.exec(home)[0];
+  assert.match(box, /tabindex="-1"/);
+  assert.match(box, /role="group" aria-label="Audit report"/);
+  const exported = JSON.parse(src('site/data/sample-export.json'));
+  const alias = exported.skills.reduce((a, s) => (s.descTokens > a.descTokens ? s : a)).name;
+  const note = /data-sample-note="([^"]+)"/.exec(box)[1];
+  assert.ok(note.includes(sample.report.cuts[0].name) && note.includes(alias), note);
+  assert.match(note, /renames/);
 });
 
 test('the probe lanes show the two commands the code really sends', () => {
