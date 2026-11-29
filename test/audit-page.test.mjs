@@ -1,11 +1,18 @@
 // The paste panel's behaviour, run against a small stand-in for the page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { mount } from '../site/audit.mjs';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildSite } from '../scripts/build-site.mjs';
 import { htmlDocument, toHTML } from '../src/html-dom.mjs';
 
 const exported = readFileSync(new URL('../site/data/sample-export.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+// The script imports ./src/..., which only exists in the built site.
+const out = mkdtempSync(path.join(os.tmpdir(), 'abo-audit-page-'));
+await buildSite({ root: fileURLToPath(new URL('..', import.meta.url)), out });
+const { mount } = await import(pathToFileURL(path.join(out, 'audit.mjs')).href);
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 function page({ sampleOk = true } = {}) {
@@ -35,7 +42,7 @@ function page({ sampleOk = true } = {}) {
   const doc = {
     getElementById: (id) => ids[id],
     querySelectorAll: (sel) => (sel === '[data-sample]' ? buttons : []),
-    createElement: (t) => htmlDocument.createElement(t),
+    createElement: (t) => Object.assign(htmlDocument.createElement(t), { classList: { add() {} } }),
     createElementNS: (ns, t) => htmlDocument.createElementNS(ns, t),
     createTextNode: (t) => htmlDocument.createTextNode(t),
   };
