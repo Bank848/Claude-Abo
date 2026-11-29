@@ -49,10 +49,6 @@ main { position: relative; max-width: 76rem; margin: 0 auto; padding: 0 var(--s4
 .page-head { padding: var(--s6) 0 var(--s4); }
 .page-head h1 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); max-width: 24ch; }
 .page-head p { color: var(--muted); }
-.sub { padding: var(--s6) 0; border-bottom: 1px solid var(--line); }
-.sub:last-child { border-bottom: 0; }
-.sub.flush { padding-top: 0; }
-.muted { color: var(--muted); }
 .foot { max-width: 76rem; margin: 0 auto; padding: var(--s5) var(--s4); color: var(--muted); font-size: var(--t-sm); border-top: 1px solid var(--line); }
 
 /* Buttons */
@@ -78,10 +74,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .hl { position: relative; z-index: 0; padding: 0 .2em; color: var(--mark-text); }
 .hl::before { content: ""; position: absolute; inset: .12em -.1em; background: var(--mark); z-index: -1; transform-origin: left center; border-radius: 2px; }
 
-/* Pencil: caveats and limits, written as margin notes */
-.note { font: italic var(--t-sm)/1.55 var(--serif); color: var(--pencil); max-width: 30rem; border-left: 2px solid var(--pencil); padding-left: var(--s3); margin-top: var(--s5); }
 .fine { font-size: var(--t-sm); color: var(--muted); margin-top: var(--s4); }
-.fine code, .sub code { overflow-wrap: anywhere; }
+.fine code { overflow-wrap: anywhere; }
 
 /* A ruled list of links with one line each (404) */
 .go { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
