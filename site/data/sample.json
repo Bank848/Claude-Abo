@@ -1,0 +1,156 @@
+{
+  "command": "npx github:Bank848/Claude-Abo audit --probe-hooks",
+  "report": {
+    "totals": {
+      "fixedTokens": 3155,
+      "claudeMdTokens": 1185,
+      "skillTokensUncapped": 1970,
+      "skillTokens": 1970,
+      "agentTokens": 0,
+      "skills": 24,
+      "mcpServers": 0
+    },
+    "estimate": {
+      "low": 2840,
+      "mid": 3155,
+      "high": 3471,
+      "listingCapApplied": false,
+      "contextTokens": null
+    },
+    "checks": [
+      {
+        "id": "git-hook",
+        "status": "pass",
+        "title": "Git push guard hook",
+        "detail": "blocked 1 of 1 dangerous test commands"
+      },
+      {
+        "id": "config-guard",
+        "status": "warn",
+        "title": "Config files guarded",
+        "detail": "no ask/deny rule covers .claude/** or settings.json"
+      },
+      {
+        "id": "no-bypass",
+        "status": "pass",
+        "title": "Permission mode",
+        "detail": "default mode does not bypass permissions"
+      },
+      {
+        "id": "hygiene",
+        "status": "pass",
+        "title": "Hygiene",
+        "detail": "no duplicates, long descriptions or unreadable files"
+      },
+      {
+        "id": "claudemd-size",
+        "status": "pass",
+        "title": "CLAUDE.md size",
+        "detail": "about 1185 tokens"
+      }
+    ],
+    "cuts": [
+      {
+        "kind": "skill",
+        "name": "git-history-cleanup",
+        "estTokens": 122,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "onboarding-docs",
+        "estTokens": 121,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "email-drafts",
+        "estTokens": 120,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "meeting-notes",
+        "estTokens": 120,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "code-review",
+        "estTokens": 119,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "css-layout",
+        "estTokens": 119,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "performance-profiling",
+        "estTokens": 97,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "release-notes",
+        "estTokens": 95,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "shell-scripting",
+        "estTokens": 95,
+        "reason": "largest description; check if you use it"
+      },
+      {
+        "kind": "skill",
+        "name": "chart-design",
+        "estTokens": 94,
+        "reason": "largest description; check if you use it"
+      }
+    ],
+    "notes": [
+      "Token numbers are estimates (see docs/audit-method.md); run /context in Claude Code for exact numbers. To measure a saving, compare /context before and after; do not use these estimates for that."
+    ]
+  },
+  "output": [
+    "hook probe will run 1 user-level PreToolUse hook(s) with a fake Bash command (nothing real executes):",
+    "  node \"<demo home>/guard.mjs\"",
+    "Estimated fixed context: ~3,155 tokens per session",
+    "  likely range 2,840 to 3,471 (an estimate, not a measurement)",
+    "",
+    "  CLAUDE.md and memory   1,185",
+    "  skills (24)             1,970",
+    "  agents                 0",
+    "  MCP servers            0 (not measured, run /context)",
+    "",
+    "What to cut first",
+    "  -  skill git-history-cleanup: ~122 tokens. largest description; check if you",
+    "      use it",
+    "  -  skill onboarding-docs: ~121 tokens. largest description; check if you use",
+    "      it",
+    "  -  skill email-drafts: ~120 tokens. largest description; check if you use it",
+    "  -  skill meeting-notes: ~120 tokens. largest description; check if you use it",
+    "  -  skill code-review: ~119 tokens. largest description; check if you use it",
+    "  -  skill css-layout: ~119 tokens. largest description; check if you use it",
+    "  -  skill performance-profiling: ~97 tokens. largest description; check if you",
+    "      use it",
+    "  -  skill release-notes: ~95 tokens. largest description; check if you use it",
+    "  -  skill shell-scripting: ~95 tokens. largest description; check if you use it",
+    "  -  skill chart-design: ~94 tokens. largest description; check if you use it",
+    "",
+    "Safety checklist",
+    "  [ok]    Git push guard hook: blocked 1 of 1 dangerous test commands",
+    "  [warn]  Config files guarded: no ask/deny rule covers .claude/** or",
+    "         settings.json",
+    "  [ok]    Permission mode: default mode does not bypass permissions",
+    "  [ok]    Hygiene: no duplicates, long descriptions or unreadable files",
+    "  [ok]    CLAUDE.md size: about 1185 tokens",
+    "",
+    "*  Token numbers are estimates (see docs/audit-method.md); run /context in",
+    "  Claude Code for exact numbers. To measure a saving, compare /context before",
+    "  and after; do not use these estimates for that."
+  ]
+}

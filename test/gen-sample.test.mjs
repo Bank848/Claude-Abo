@@ -19,8 +19,13 @@ test('it holds only synthetic skill names and no user path', () => {
   assert.equal(topics.length, 24);
   assert.equal(sample.report.totals.skills, 24);
   for (const c of sample.report.cuts) assert.ok(topics.includes(c.name), c.name);
+  // Decoded strings, so JSON's own escaping of quotes does not count as a backslash.
+  const strings = [];
+  JSON.parse(committed, (key, value) => { if (typeof value === 'string') strings.push(key, value); return value; });
+  const all = strings.join(' ');
   for (const bad of [os.homedir(), os.userInfo().username, os.tmpdir(), '\\', '/Users/', '/home/', 'AppData']) {
-    assert.ok(!committed.toLowerCase().includes(bad.toLowerCase()), `contains ${bad}`);
+    // The public repo slug in the command line is the one allowed place for the owner's name.
+    assert.ok(!all.replaceAll('Bank848/Claude-Abo', '').toLowerCase().includes(bad.toLowerCase()), `contains ${bad}`);
   }
   assert.ok(sample.output.some((l) => l.includes('<demo home>/guard.mjs')));
 });
