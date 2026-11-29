@@ -1,15 +1,15 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | **日本語** | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:6653b9c95146 -->
 
 # Claude-Abo
 
 Claude Code のスキルノート: 各スキルに出典・ライセンス・状態を記し、Claude がスキルの 1 行の説明から適切なスキルを自分で選ぶので、コマンドを打つ必要はありません。
 その 1 行はセッションごとにコンテキストを消費します。コマンド 1 つでそのコストをトークン数で見積もり（実際の `/context` の値と並べて表示）、削る候補を挙げます。リポジトリには 68 個のスキルが同梱されていて、それぞれに出典とライセンスが記載されています。既知の問題は記録があるものにだけ載っており、テスト日が付いたスキルはまだありません。
-`npx github:Bank848/Claude-Abo audit`  ·  [サイト](https://bank848.github.io/Claude-Abo/)  ·  [カタログ](https://bank848.github.io/Claude-Abo/#catalog)
+`npx github:Bank848/Claude-Abo audit`  ·  [サイト](https://bank848.github.io/Claude-Abo/)  ·  [カタログ](https://bank848.github.io/Claude-Abo/skills.html)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#global-configskills)<!-- gen:skills-count-badge:end -->
+<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#skills)<!-- gen:skills-count-badge:end -->
 
 <p align="center"><img src="assets/audit-demo.gif" alt="claude-abo audit" width="820"/></p>
 
@@ -33,7 +33,7 @@ Claude は各スキルの 1 行の `description` を読み、依頼に合う説�
 
 ## Skills
 
-全一覧は[サイトのカタログ](https://bank848.github.io/Claude-Abo/#catalog)にあります。
+全一覧は[サイトのカタログ](https://bank848.github.io/Claude-Abo/skills.html)にあります。
 
 ## ライセンスとクレジット
 

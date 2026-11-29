@@ -1,15 +1,15 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | **简体中文** | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:6653b9c95146 -->
 
 # Claude-Abo
 
 Claude Code 的技能笔记本：每个技能都标明来源、许可证和状态，Claude 会根据技能的一行描述自己挑出合适的技能，无需输入任何命令。
 这一行描述每次会话都会占用上下文。一条命令即可估算其 token 开销（并列出真实的 `/context` 数值），告诉你该删掉什么；仓库内置 68 个技能，每个都标明来源和许可证。已知问题仅在有记录时列出，目前还没有任何技能带有测试日期。
-`npx github:Bank848/Claude-Abo audit`  ·  [网站](https://bank848.github.io/Claude-Abo/)  ·  [目录](https://bank848.github.io/Claude-Abo/#catalog)
+`npx github:Bank848/Claude-Abo audit`  ·  [网站](https://bank848.github.io/Claude-Abo/)  ·  [目录](https://bank848.github.io/Claude-Abo/skills.html)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#global-configskills)<!-- gen:skills-count-badge:end -->
+<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#skills)<!-- gen:skills-count-badge:end -->
 
 <p align="center"><img src="assets/audit-demo.gif" alt="claude-abo audit" width="820"/></p>
 
@@ -33,7 +33,7 @@ Claude 会读取每个技能的一行 `description`，并加载描述与你的�
 
 ## Skills
 
-完整列表见[网站目录](https://bank848.github.io/Claude-Abo/#catalog)。
+完整列表见[网站目录](https://bank848.github.io/Claude-Abo/skills.html)。
 
 ## 许可证与致谢
 

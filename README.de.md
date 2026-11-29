@@ -1,15 +1,15 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | **Deutsch** | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:6653b9c95146 -->
 
 # Claude-Abo
 
 Ein Skill-Notizbuch für Claude Code: Jeder Skill ist mit Quelle, Lizenz und Status aufgeführt, und Claude wählt den passenden Skill anhand seiner einzeiligen Beschreibung selbst aus, ganz ohne Befehl.
 Diese Zeile kostet bei jeder Sitzung auch Kontext. Ein Befehl schätzt die Kosten in Tokens (neben dem echten `/context`-Wert) und listet, was sich kürzen lässt; das Repo enthält 68 Skills, jeder mit Quelle und Lizenz aufgeführt. Bekannte Probleme stehen dort, wo sie erfasst wurden, und noch kein Skill hat ein Testdatum.
-`npx github:Bank848/Claude-Abo audit`  ·  [Website](https://bank848.github.io/Claude-Abo/)  ·  [Katalog](https://bank848.github.io/Claude-Abo/#catalog)
+`npx github:Bank848/Claude-Abo audit`  ·  [Website](https://bank848.github.io/Claude-Abo/)  ·  [Katalog](https://bank848.github.io/Claude-Abo/skills.html)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#global-configskills)<!-- gen:skills-count-badge:end -->
+<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#skills)<!-- gen:skills-count-badge:end -->
 
 <p align="center"><img src="assets/audit-demo.gif" alt="claude-abo audit" width="820"/></p>
 
@@ -33,7 +33,7 @@ Repository klonen, in Claude Code öffnen und `/adopt` ausführen. Wer es von Ha
 
 ## Skills
 
-Die vollständige Liste steht im [Katalog der Website](https://bank848.github.io/Claude-Abo/#catalog).
+Die vollständige Liste steht im [Katalog der Website](https://bank848.github.io/Claude-Abo/skills.html).
 
 ## Lizenz und Danksagung
 

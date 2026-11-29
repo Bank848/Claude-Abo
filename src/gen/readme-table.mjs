@@ -17,7 +17,7 @@ export function skillsCount(m) {
 }
 
 export function skillsBadge(m) {
-  return `[![Skills](https://img.shields.io/badge/skills-${bundled(m).length}%20bundled-brightgreen)](#global-configskills)`;
+  return `[![Skills](https://img.shields.io/badge/skills-${bundled(m).length}%20bundled-brightgreen)](#skills)`;
 }
 
 export function skillsTable(m, tokens = {}) {

@@ -1,15 +1,15 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | **Português (Brasil)** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Русский](README.ru.md)
-<!-- abo:source-hash:617335ac322e -->
+<!-- abo:source-hash:6653b9c95146 -->
 
 # Claude-Abo
 
 Um caderno de skills para o Claude Code: cada skill aparece com origem, licença e status, e o Claude escolhe sozinho a certa pela descrição de uma linha da skill, sem nenhum comando para digitar.
 Essa linha também custa contexto a cada sessão. Um comando estima o custo em tokens (ao lado do valor real de `/context`) e lista o que cortar; o repositório inclui 68 skills, cada uma listada com origem e licença. Os problemas conhecidos aparecem quando foram registrados, e nenhuma skill tem data de teste ainda.
-`npx github:Bank848/Claude-Abo audit`  ·  [Site](https://bank848.github.io/Claude-Abo/)  ·  [Catálogo](https://bank848.github.io/Claude-Abo/#catalog)
+`npx github:Bank848/Claude-Abo audit`  ·  [Site](https://bank848.github.io/Claude-Abo/)  ·  [Catálogo](https://bank848.github.io/Claude-Abo/skills.html)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#global-configskills)<!-- gen:skills-count-badge:end -->
+<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#skills)<!-- gen:skills-count-badge:end -->
 
 <p align="center"><img src="assets/audit-demo.gif" alt="claude-abo audit" width="820"/></p>
 
@@ -33,7 +33,7 @@ Clone o repositório, abra no Claude Code e execute `/adopt`. Para fazer manualm
 
 ## Skills
 
-A lista completa está no [catálogo do site](https://bank848.github.io/Claude-Abo/#catalog).
+A lista completa está no [catálogo do site](https://bank848.github.io/Claude-Abo/skills.html).
 
 ## Licença e créditos
 
