@@ -179,6 +179,7 @@ export async function buildSite({ root, out }) {
     pointers,
     lessons: lessons.length,
     lessonsWord: WORDS[lessons.length] ?? String(lessons.length),
+    lessonsInline: (WORDS[lessons.length] ?? String(lessons.length)).toLowerCase(),
     minMinutes: minutes.length ? Math.min(...minutes) : 0,
     maxMinutes: minutes.length ? Math.max(...minutes) : 0,
   };

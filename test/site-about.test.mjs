@@ -36,3 +36,6 @@ test('404 uses only /Claude-Abo/ URLs and links every page', () => {
   for (const p of ['index', 'audit', 'skills', 'learn', 'about']) assert.ok(html.includes(`<a href="/Claude-Abo/${p}.html">`), p);
   assert.match(html, /<h1[^>]*>That page is not here<\/h1>/);
 });
+test('the lesson count is lowercase in the middle of a sentence', () => {
+  assert.match(read('about.html'), /an audit and (six|\d+) lessons\./);
+});
