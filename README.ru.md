@@ -1,15 +1,15 @@
 [English](README.md) | [ภาษาไทย](README.th.md) | [简体中文](README.zh-Hans.md) | [日本語](README.ja.md) | [Español](README.es.md) | [한국어](README.ko.md) | [Português (Brasil)](README.pt-BR.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Русский**
-<!-- abo:source-hash:6653b9c95146 -->
+<!-- abo:source-hash:617335ac322e -->
 
 # Claude-Abo
 
 Блокнот навыков для Claude Code: у каждого навыка указаны источник, лицензия и статус, а Claude сам выбирает нужный по однострочному описанию навыка, без всяких команд.
 Эта строка тоже расходует контекст в каждой сессии. Одна команда оценивает расход в токенах (рядом с реальной цифрой из `/context`) и перечисляет, что можно убрать; в репозитории 68 навыков, у каждого указаны источник и лицензия. Известные проблемы перечислены там, где они зафиксированы, а даты проверки пока нет ни у одного навыка.
-`npx github:Bank848/Claude-Abo audit`  ·  [Сайт](https://bank848.github.io/Claude-Abo/)  ·  [Каталог](https://bank848.github.io/Claude-Abo/skills.html)
+`npx github:Bank848/Claude-Abo audit`  ·  [Сайт](https://bank848.github.io/Claude-Abo/)  ·  [Каталог](https://bank848.github.io/Claude-Abo/#catalog)
 
 [![CI](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml/badge.svg)](https://github.com/Bank848/Claude-Abo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#skills)<!-- gen:skills-count-badge:end -->
+<!-- gen:skills-count-badge:start -->[![Skills](https://img.shields.io/badge/skills-68%20bundled-brightgreen)](#global-configskills)<!-- gen:skills-count-badge:end -->
 
 <p align="center"><img src="assets/audit-demo.gif" alt="claude-abo audit" width="820"/></p>
 
@@ -33,7 +33,7 @@ Claude читает однострочное `description` каждого нав
 
 ## Skills
 
-Полный список находится в [каталоге на сайте](https://bank848.github.io/Claude-Abo/skills.html).
+Полный список находится в [каталоге на сайте](https://bank848.github.io/Claude-Abo/#catalog).
 
 ## Лицензия и благодарности
 
