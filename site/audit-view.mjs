@@ -35,9 +35,15 @@ function parts(report, parsed) {
   return [['CLAUDE.md and memory', t.claudeMdTokens], skills, ['Agents', t.agentTokens], [t.mcpServers ? `MCP servers (${t.mcpServers})` : 'MCP servers', null]];
 }
 
-export function renderReport(doc, report, parsed) {
+// `sampleNote` is given only for the built-in sample; the report then says so before anything else.
+export function renderReport(doc, report, parsed, { sampleNote = null } = {}) {
   const el = maker(doc);
   const box = el('div', null, 'report');
+  if (sampleNote !== null) {
+    const label = el('p', null, 'result-sample');
+    label.append(el('strong', 'Synthetic sample data, not your setup.'), doc.createTextNode(` ${sampleNote}`));
+    box.append(label);
+  }
   const { estimate: est } = report;
   box.append(el('p', `~${fmt(est.mid)} tokens per session`, 'result-head'));
   box.append(el('p', `Likely range ${fmt(est.low)} to ${fmt(est.high)}. This is an estimate, not a measurement.`, 'result-sub'));

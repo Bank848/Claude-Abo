@@ -68,4 +68,4 @@ These repositories had no repository-level license file when checked on 2026-11-
 
 ## Generated site assets
 
-The favicon, apple-touch icon, social card (`og-card-1200x630.png`), hero doodle and pencil divider under `site/` were generated with OpenAI Codex for the repository owner. They are not copied from another project and are covered by this repository's MIT license.
+The favicon and apple-touch icon under `site/` were generated with OpenAI Codex for the repository owner. They are not copied from another project and are covered by this repository's MIT license. The social card (`site/og-card-1200x630.png`) is rendered from `assets/og-card.html` by `scripts/render-og.mjs`, using fonts installed on the machine that renders it.

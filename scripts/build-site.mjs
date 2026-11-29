@@ -12,6 +12,8 @@ import {
 } from '../src/figures.mjs';
 import { legendFacts, upstreamUrl } from '../site/catalog.mjs';
 import { markdownToHtml } from '../src/md-html.mjs';
+import { analyze } from '../src/audit-core.mjs';
+import { parsePasted } from '../src/parse-pasted.mjs';
 import { readPartials, renderPage, renderPages, writePage } from './render-pages.mjs';
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
@@ -32,7 +34,7 @@ async function optionalJson(root, file) {
 // The numbers the page states, and the pictures made from them, so both are there at first paint and
 // without JavaScript. A value or slot whose data file is missing is simply not offered, and a page
 // that asks for it fails the build.
-function pageData({ skills, lessons, sample, capture, calibration }) {
+function pageData({ skills, lessons, sample, sampleExport, capture, calibration }) {
   const facts = legendFacts(skills);
   const spdx = (id) => skills.filter((s) => s.license?.spdx === id).length;
   const mit = spdx('MIT');
@@ -50,6 +52,8 @@ function pageData({ skills, lessons, sample, capture, calibration }) {
     nonMit: skills.length - mit,
     totalMinutes: lessons.reduce((sum, l) => sum + (l.minutes ?? 0), 0),
     firstLesson: lessons[0]?.id ?? '',
+    // Words for the share picture; the numbers are added when there is a sample.
+    ogAlt: 'Claude-Abo: See what your setup costs Claude before you type.',
   };
   const link = (s) => `<a href="#s-${escapeHtml(s.name)}">${escapeHtml(s.name)}</a>`;
   const slots = {
@@ -81,8 +85,16 @@ function pageData({ skills, lessons, sample, capture, calibration }) {
       cutName: escapeHtml(cuts[0].name),
       cutTokens: n(cuts[0].estTokens),
     });
+    vars.ogAlt += ` A token bar shows about ${n(totals.fixedTokens)} tokens per session, an estimate from a synthetic sample setup.`;
     slots['hero-bar'] = () => heroBar(sample);
     slots['terminal-text'] = () => terminalText(sample.output);
+  }
+  if (sample && sampleExport) {
+    // Analysed here the way the page will do it, so the note names what the reader will see.
+    const catalog = { skills };
+    const parsed = parsePasted(JSON.stringify(sampleExport), catalog);
+    const alias = analyze(parsed.inventory, catalog, { partial: parsed.partial }).cuts[0].name;
+    vars.sampleNote = escapeHtml(`An export renames skills that are not in the public catalog, so ${sample.report.cuts[0].name}, the first cut at the top of this page, is listed here as ${alias}.`);
   }
   if (sample && capture) {
     slots['terminal-shot'] = ({ root }) => `<img src="${root}media/audit-run.png" width="${Number(capture.width)}" height="${Number(capture.height)}" loading="lazy" decoding="async" alt="${escapeHtml(terminalAlt(sample))}">`;
@@ -204,6 +216,7 @@ export async function buildSite({ root, out }) {
     skills,
     lessons,
     sample: await optionalJson(root, 'site/data/sample.json'),
+    sampleExport: await optionalJson(root, 'site/data/sample-export.json'),
     capture: await optionalJson(root, 'site/data/capture.json'),
     calibration: await optionalJson(root, 'site/data/calibration.json'),
   });
