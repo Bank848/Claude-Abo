@@ -1,41 +1,51 @@
 /* All motion on the site. Everything is behind the gate, so with reduced motion the pages are still.
-   Content is never animated from invisible: it moves (transform) and is readable from the first frame.
-   One load moment, on Home; no loops, no scroll reveals, no hover motion. */
+   The finished state of every figure is the one in the other stylesheets: nothing depends on an
+   animation having run. One load moment on the main page; everything else answers a user action.
+   No loops and no scroll reveals. */
 @media (prefers-reduced-motion: no-preference) {
-  /* M0 page change: a short cross-fade in browsers that support it; the header stays put. */
-  @view-transition { navigation: auto; }
-  .top { view-transition-name: site-header; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  html { scroll-behavior: smooth; }
 
-  /* M1 Home load: the margin line is ruled down the page and the sample slip settles. */
+  /* Page load, once: the margin line is ruled, the sample slip settles, the bar fills, the first cut pops. */
   body.home main::before { animation: rule-down 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  body.home .slip { animation: settle 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
-  /* M2 copied */
+  body.home .slip { animation: settle 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  body.home .hero-bar .seg { transform-box: fill-box; transform-origin: left center; animation: grow-in 650ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  body.home .hero-bar .s2 { animation-delay: 120ms; }
+  body.home .hero-bar .b-cut { transform-box: fill-box; transform-origin: center; animation: cut-pop 600ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both; }
+
+  /* Copied */
   .copy[data-done] .tick { animation: pop 180ms cubic-bezier(0.16, 1, 0.3, 1); }
-  /* M3 highlighter sweep, only on text a user action has just put there */
-  .sweep::before, .anim .hl::before { animation: sweep 280ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
-  /* M4 bars grow */
-  .anim .bar rect { transform-box: fill-box; transform-origin: left center; animation: grow 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .anim .bars li:nth-child(2) .bar rect { animation-delay: 60ms; }
-  .anim .bars li:nth-child(3) .bar rect { animation-delay: 120ms; }
-  .anim .bars li:nth-child(4) .bar rect { animation-delay: 180ms; }
-  /* M5 stamps land after the bars */
-  .anim .stamp { animation: stamp 220ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
-  .anim .checks li:nth-child(2) .stamp { animation-delay: 350ms; }
-  .anim .checks li:nth-child(3) .stamp { animation-delay: 400ms; }
-  .anim .checks li:nth-child(4) .stamp { animation-delay: 450ms; }
-  .anim .checks li:nth-child(5) .stamp { animation-delay: 500ms; }
-  /* M7 a skill row opens */
-  .detail { animation: drop 160ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  /* M8 press */
-  .btn, .copy { transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .btn:active, .copy:active { transform: translateY(1px); }
+
+  /* Search: the matching squares lift (they turn yellow in page.css). */
+  .tile { transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .map.q .tile.hit { transform: scale(1.1); }
+
+  /* "Run it again": both commands travel to the hook, the dangerous one bounces off, then the results land. */
+  #lanes.replaying .chip { animation: travel 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  #lanes.replaying .chip.danger { animation-name: bounce; animation-timing-function: ease-out; }
+  #lanes.replaying .verdict.stopped { animation: stamp 240ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both; }
+  #lanes.replaying .verdict.passed { animation: land 240ms ease-out 700ms both; }
+
+  /* A lesson's glyph tilts */
+  .gl { transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .stop a:hover .gl, .stop a:focus-visible .gl { transform: rotate(-10deg); }
+
+  /* A disclosure opens */
+  details[open] > :not(summary) { animation: drop 160ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  /* The report a paste produces: bars grow, then the stamps land. */
+  .anim .bar rect { transform-box: fill-box; transform-origin: left center; animation: report-grow 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .anim .stamp { animation: report-stamp 220ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
 
   @keyframes rule-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @keyframes settle { from { transform: rotate(-4deg) translateY(10px); } to { transform: rotate(-1deg); } }
+  @keyframes settle { from { transform: rotate(-3deg) translateY(10px); } to { transform: rotate(-.6deg); } }
+  @keyframes grow-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes cut-pop { from { transform: scale(1.45); } to { transform: scale(1); } }
   @keyframes pop { from { transform: scale(.4); } to { transform: scale(1); } }
-  @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes stamp { from { transform: rotate(-12deg) scale(1.35); } to { transform: rotate(-3deg) scale(1); } }
+  @keyframes travel { from { transform: translateX(-1rem); } to { transform: none; } }
+  @keyframes bounce { 0% { transform: translateX(-1rem); } 55% { transform: translateX(1.1rem); } 75% { transform: translateX(-.5rem); } 100% { transform: none; } }
+  @keyframes stamp { from { opacity: 0; transform: rotate(-16deg) scale(1.4); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+  @keyframes land { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes report-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes report-stamp { from { transform: rotate(-12deg) scale(1.35); } to { transform: rotate(-3deg) scale(1); } }
   @keyframes drop { from { transform: translateY(-4px); } to { transform: none; } }
 }
