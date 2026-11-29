@@ -12,6 +12,7 @@ import { parsePasted } from '../src/parse-pasted.mjs';
 import { htmlDocument, toHTML } from '../src/html-dom.mjs';
 import { legendFacts, legendLines, renderRows } from '../site/catalog.mjs';
 import { EXAMPLE, pickable, rank, renderPick } from '../site/pick.mjs';
+import { parseCalibration } from './calibration-table.mjs';
 import { markdownToHtml } from '../src/md-html.mjs';
 import { readPartials, renderPage, renderPages, writePage } from './render-pages.mjs';
 
@@ -51,6 +52,13 @@ async function pageSlots(root, catalog) {
     slots['sample-report'] = () => toHTML(renderReport(htmlDocument, report, parsed, { sample: true }));
     slots['sample-slip'] = () => toHTML(renderSlip(htmlDocument, report));
   }
+  let method = null;
+  try { method = await readFile(path.join(root, 'docs/audit-method.md'), 'utf8'); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (method !== null) {
+    const c = parseCalibration(method);
+    slots.calibration = () => calibrationHtml(c);
+  }
   return slots;
 }
 
@@ -65,6 +73,16 @@ const tag = (name, attrs, ...children) => {
   e.append(...children.map((c) => (typeof c === 'string' ? htmlDocument.createTextNode(c) : c)));
   return e;
 };
+
+function calibrationHtml({ date, version, rows }) {
+  const num = { class: 'num' };
+  const head = ['Setup', 'Estimate', '/context', 'Diff.'].map((h, i) => text('th', h, { scope: 'col', ...(i ? num : {}) }));
+  const body = rows.map((r) => tag('tr', {}, text('td', r.setup), ...[r.estimate, r.context, r.diff].map((v) => text('td', v, num))));
+  return toHTML(
+    tag('p', {}, `The constants were fitted on ${rows.length} setups and compared with `, text('code', '/context'), ` (Claude Code ${version}, ${date}):`),
+    tag('div', { class: 'table-wrap calib' }, tag('table', {}, tag('thead', {}, tag('tr', {}, ...head)), tag('tbody', {}, ...body))),
+  );
+}
 
 function lessonListHtml(lessons) {
   return toHTML(tag('ol', { class: 'lessons', start: '0' }, ...lessons.map((l) => tag('li', { 'data-lesson': l.id },

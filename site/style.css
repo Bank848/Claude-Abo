@@ -95,6 +95,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .go a { font: 600 var(--t-lg)/1.3 var(--serif); justify-self: start; }
 .go span { color: var(--muted); }
 .lost { padding: var(--s7) 0; }
+.calib { max-width: 46rem; margin-bottom: var(--s4); }
 
 /* Controls that only work with JavaScript are not shown without it. */
 @media (scripting: none) { .needs-js { display: none !important; } }
