@@ -65,10 +65,21 @@ details li { margin-bottom: var(--s1); overflow-wrap: anywhere; }
 .reads b { font: 600 var(--t-lg)/1.4 var(--serif); }
 .reads span { color: var(--muted); font-size: var(--t-sm); }
 input[type="number"] { max-width: 14rem; }
+.try { margin: var(--s3) 0 0; }
+
+/* The paste panel takes the whole width under the picture. Opened on a wide screen, the form sits
+   in two columns and the report flows into two balanced ones, so neither side is left empty. */
+.paste { grid-column: 1 / -1; max-width: none; margin-top: 0; }
+.paste-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 var(--s6); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin: 0; }
 
 /* The report a paste produces */
 .result { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: var(--s4); color: var(--text); }
-.result h3 { margin: var(--s4) 0 var(--s2); }
+.result h3 { margin: var(--s4) 0 var(--s2); break-after: avoid; }
+.result .report { columns: 22rem 2; column-gap: var(--s7); }
+.result li { break-inside: avoid; }
+.result-sample { column-span: all; max-width: none; border: 2px dashed var(--warn); border-radius: 4px; padding: var(--s3); }
+.result-sample strong { color: var(--warn); }
 .result-head { font: 600 1.6rem/1.2 var(--serif); margin: 0 0 var(--s1); }
 .result-sub { color: var(--muted); }
 .bars { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s3); }
@@ -242,6 +253,7 @@ input[type="number"] { max-width: 14rem; }
   /* The picture of the terminal cannot be read this small: show the marked lines as text. */
   .shot-wide { display: none; }
   .shot-narrow { display: block; }
+  .paste-form { grid-template-columns: minmax(0, 1fr); }
   .panel { position: static; max-height: none; overflow: visible; }
   .panel:has(.card.show) .back, .panel:has(.card:target) .back { display: inline-block; padding: var(--s3) 0; font-size: var(--t-sm); }
   .step + .step::after { left: 50%; top: -1.5rem; margin: 0 0 0 -6px; border: 6px solid transparent; border-top: 9px solid var(--text); border-bottom: 0; }

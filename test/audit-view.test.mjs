@@ -36,3 +36,11 @@ test('pasted names are escaped, and a plain list shows one part and says what it
   assert.equal(count(list.slice(list.indexOf('<ul class="bars"'), list.indexOf('</ul>')), /<li>/g), 1);
   assert.match(list, /A plain name list cannot show hooks/);
 });
+
+test('a report on the sample says so first; a report on a paste never does', () => {
+  const parsed = parsePasted(sample, { skills: [] });
+  const report = analyze(parsed.inventory, { skills: [] });
+  const marked = toHTML(renderReport(htmlDocument, report, parsed, { sampleNote: 'Names are <renamed>.' }));
+  assert.match(marked, /^<div class="report"><p class="result-sample"><strong>Synthetic sample data, not your setup\.<\/strong> Names are &lt;renamed&gt;\.<\/p>/);
+  assert.ok(!/result-sample|Synthetic sample/.test(render(sample)));
+});

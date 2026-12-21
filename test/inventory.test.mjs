@@ -163,3 +163,17 @@ test('empty home returns empty inventory with a no-config problem', async () => 
   assert.deepEqual(inv.skills, []);
   assert.deepEqual(inv.problems, [{ where: 'config', message: 'no Claude Code config found' }]);
 });
+// Capital before lower case is code-unit order; every locale collation says the opposite.
+test('skills and agents are listed in the same order on every machine', async () => {
+  const base = mkdtempSync(path.join(tmpdir(), 'abo-order-'));
+  const home = path.join(base, 'home');
+  const cwd = path.join(base, 'proj');
+  mkdirSync(cwd, { recursive: true });
+  for (const n of ['beta', 'Zulu', 'alpha']) {
+    put(path.join(home, '.claude'), `skills/${n}/SKILL.md`, skillMd(n, 'x'));
+    put(path.join(home, '.claude'), `agents/${n}.md`, skillMd(n, 'x'));
+  }
+  const inv = await collectInventory({ home, cwd, env: {} });
+  assert.deepEqual(inv.skills.map((s) => s.name), ['Zulu', 'alpha', 'beta']);
+  assert.deepEqual(inv.agents.map((a) => a.name), ['Zulu', 'alpha', 'beta']);
+});

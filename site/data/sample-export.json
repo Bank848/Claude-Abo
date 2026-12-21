@@ -1,0 +1,180 @@
+{
+  "source": "paste",
+  "claudeMd": [
+    {
+      "label": "user CLAUDE.md",
+      "chars": 3436,
+      "tokens": 1185
+    }
+  ],
+  "skills": [
+    {
+      "name": "skill-1",
+      "origin": "user",
+      "descChars": 132,
+      "descTokens": 46
+    },
+    {
+      "name": "skill-2",
+      "origin": "user",
+      "descChars": 122,
+      "descTokens": 43
+    },
+    {
+      "name": "skill-3",
+      "origin": "user",
+      "descChars": 269,
+      "descTokens": 93
+    },
+    {
+      "name": "skill-4",
+      "origin": "user",
+      "descChars": 272,
+      "descTokens": 94
+    },
+    {
+      "name": "skill-5",
+      "origin": "user",
+      "descChars": 345,
+      "descTokens": 119
+    },
+    {
+      "name": "skill-6",
+      "origin": "user",
+      "descChars": 344,
+      "descTokens": 119
+    },
+    {
+      "name": "skill-7",
+      "origin": "user",
+      "descChars": 199,
+      "descTokens": 69
+    },
+    {
+      "name": "skill-8",
+      "origin": "user",
+      "descChars": 205,
+      "descTokens": 71
+    },
+    {
+      "name": "skill-9",
+      "origin": "user",
+      "descChars": 272,
+      "descTokens": 94
+    },
+    {
+      "name": "skill-10",
+      "origin": "user",
+      "descChars": 346,
+      "descTokens": 120
+    },
+    {
+      "name": "skill-11",
+      "origin": "user",
+      "descChars": 353,
+      "descTokens": 122
+    },
+    {
+      "name": "skill-12",
+      "origin": "user",
+      "descChars": 203,
+      "descTokens": 70
+    },
+    {
+      "name": "skill-13",
+      "origin": "user",
+      "descChars": 196,
+      "descTokens": 68
+    },
+    {
+      "name": "skill-14",
+      "origin": "user",
+      "descChars": 347,
+      "descTokens": 120
+    },
+    {
+      "name": "skill-15",
+      "origin": "user",
+      "descChars": 349,
+      "descTokens": 121
+    },
+    {
+      "name": "skill-16",
+      "origin": "user",
+      "descChars": 281,
+      "descTokens": 97
+    },
+    {
+      "name": "skill-17",
+      "origin": "user",
+      "descChars": 196,
+      "descTokens": 68
+    },
+    {
+      "name": "skill-18",
+      "origin": "user",
+      "descChars": 273,
+      "descTokens": 95
+    },
+    {
+      "name": "skill-19",
+      "origin": "user",
+      "descChars": 201,
+      "descTokens": 70
+    },
+    {
+      "name": "skill-20",
+      "origin": "user",
+      "descChars": 275,
+      "descTokens": 95
+    },
+    {
+      "name": "skill-21",
+      "origin": "user",
+      "descChars": 132,
+      "descTokens": 46
+    },
+    {
+      "name": "skill-22",
+      "origin": "user",
+      "descChars": 122,
+      "descTokens": 43
+    },
+    {
+      "name": "skill-23",
+      "origin": "user",
+      "descChars": 125,
+      "descTokens": 44
+    },
+    {
+      "name": "skill-24",
+      "origin": "user",
+      "descChars": 123,
+      "descTokens": 43
+    }
+  ],
+  "agents": [],
+  "plugins": [],
+  "mcpServers": [],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "bashMatcher": true,
+      "mentionsGit": false
+    }
+  ],
+  "permissions": {
+    "configGuard": false,
+    "defaultMode": "default"
+  },
+  "problems": [],
+  "usage": null,
+  "hookProbe": {
+    "tested": 1,
+    "blocked": 1,
+    "blocksEverything": false,
+    "controlBlocked": false,
+    "skippedProject": 0
+  },
+  "contextTokens": null
+}

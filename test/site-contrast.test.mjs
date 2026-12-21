@@ -23,6 +23,7 @@ export function ratio(a, b) {
 
 // [foreground, background, minimum]
 const TEXT = [
+  ['warn', 'surface', 4.5], // the sample-data label
   ['text', 'bg', 4.5], ['text', 'surface', 4.5], ['muted', 'bg', 4.5], ['muted', 'surface', 4.5],
   ['accent', 'bg', 4.5], ['accent', 'surface', 4.5], ['accent-text', 'accent', 4.5],
   ['mark-text', 'mark', 4.5], ['margin', 'surface', 4.5], ['margin', 'bg', 4.5],

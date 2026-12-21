@@ -5,6 +5,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { parseFrontmatter } from './frontmatter.mjs';
+import { byText } from './gen/order.mjs';
 import { estimateTokens } from './tokens.mjs';
 import { probeHooks } from './hook-probe.mjs';
 import { scanUsage } from './usage-scan.mjs';
@@ -35,7 +36,7 @@ async function mdFiles(dir) {
   } catch {
     return out;
   }
-  for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const e of entries.sort((a, b) => byText(a.name, b.name))) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) out.push(...(await mdFiles(p)));
     else if (e.isFile() && e.name.toLowerCase().endsWith('.md')) out.push(p);
@@ -158,7 +159,7 @@ export async function collectWithRaw(opts = {}) {
       return 0;
     }
     let n = 0;
-    for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const e of entries.sort((a, b) => byText(a.name, b.name))) {
       if (!e.isDirectory()) continue;
       const text = await readText(path.join(dir, e.name, 'SKILL.md'));
       if (text === null) { problem(`${dirLabel}/${e.name}`, 'skill folder without SKILL.md'); continue; }
@@ -181,7 +182,7 @@ export async function collectWithRaw(opts = {}) {
     } catch {
       return;
     }
-    for (const e of entries) {
+    for (const e of entries.sort((a, b) => byText(a.name, b.name))) {
       if (!e.isFile() || !e.name.endsWith('.md')) continue;
       const text = await readText(path.join(dir, e.name));
       const { data } = parseFrontmatter(text ?? '');

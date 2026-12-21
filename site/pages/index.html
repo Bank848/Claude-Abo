@@ -15,6 +15,7 @@ js: copy.mjs catalog.mjs probe.mjs audit.mjs nav.mjs learn.mjs
       <button class="copy needs-js" type="button" data-copy="cmd"><span class="tick" aria-hidden="true">&#10003;</span><span class="lbl">Copy</span></button>
     </div>
     <p class="vh" id="copy-live" aria-live="polite"></p>
+    <p class="try"><button class="btn primary needs-js" type="button" data-sample>Try with sample data</button></p>
     <p class="cmd-meta">Node 22 or newer. Nothing to install.</p>
   </div>
   <figure class="slip" aria-labelledby="hero-cap">
@@ -54,25 +55,29 @@ js: copy.mjs catalog.mjs probe.mjs audit.mjs nav.mjs learn.mjs
         <li><b>Cut first</b> <span>the longest descriptions</span></li>
         <li><b>Safety</b> <span>five checks, with a real hook test</span></li>
       </ol>
-      <details>
-        <summary>Paste your own export instead</summary>
-        <div>
-          <p>Run <code>npx github:Bank848/Claude-Abo audit --export setup.json</code>, then paste that file here. A plain list of skill names also works, with fewer checks. The report is made on this page; your paste is not sent anywhere. Names that are not in the public catalog are renamed in the export.</p>
-          <noscript><p>Analysing a paste needs JavaScript.</p></noscript>
+    </div>
+    <details class="paste">
+      <summary>Paste your own export instead</summary>
+      <div>
+        <p>Run <code>npx github:Bank848/Claude-Abo audit --export setup.json</code>, then paste that file here. A plain list of skill names also works, with fewer checks. The report is made on this page; your paste is not sent anywhere. Names that are not in the public catalog are renamed in the export.</p>
+        <noscript><p>Analysing a paste needs JavaScript.</p></noscript>
+        <div class="paste-form">
           <div class="field">
             <label for="paste">Your paste</label>
-            <textarea id="paste" rows="6" spellcheck="false" autocomplete="off"></textarea>
+            <textarea id="paste" rows="7" spellcheck="false" autocomplete="off"></textarea>
           </div>
-          <div class="field">
-            <label for="ctx">Your /context total (optional)</label>
-            <input id="ctx" type="number" min="1" inputmode="numeric">
+          <div>
+            <div class="field">
+              <label for="ctx">Your /context total (optional)</label>
+              <input id="ctx" type="number" min="1" inputmode="numeric">
+            </div>
+            <p class="actions needs-js"><button class="btn primary" type="button" id="analyze">Analyze</button> <button class="btn quiet" type="button" data-sample>Try with sample data</button></p>
+            <p class="fine" id="form-msg" aria-live="polite"></p>
           </div>
-          <p class="needs-js"><button class="btn primary" type="button" id="analyze">Analyze</button></p>
-          <p class="fine" id="form-msg" aria-live="polite"></p>
-          <div class="result" id="report" hidden></div>
         </div>
-      </details>
-    </div>
+        <div class="result" id="report" tabindex="-1" role="group" aria-label="Audit report" data-sample-note="{{sampleNote}}" hidden></div>
+      </div>
+    </details>
   </div>
 
   <div class="duo">
